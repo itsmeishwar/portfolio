@@ -3,60 +3,69 @@ import { motion } from "framer-motion";
 import { styles } from "../../styles";
 import { SectionWrapper } from "../../hoc";
 import { fadeIn, textVariant } from "../../utils/motion";
-import { FaTimes, FaSearchPlus } from "react-icons/fa";
+import { FaTimes, FaSearchPlus, FaAward } from "react-icons/fa";
 
 const certificates = [
     {
-        title: "Diploma in Office Management",
-        provider: "Kirtipur Valley Institute — Department of Computer Technologies",
-        duration: "2079-02-06 to 2079-05-10 (BS) | Date of Issue: 2079-08-12 (BS)",
-        description: "Successfully completed the Diploma in Office Management covering Computer Fundamentals, Nepali/English Typing, Microsoft Office (Word, Excel, PowerPoint, Access), Adobe Pagemaker, Adobe Photoshop, and E-mail & Internet.",
-        image: "/kirtipur_certificate.jpg",
-        type: "Certificate",
-        orientation: "portrait",
+        title: "AWS Cloud Fundamentals & Workshop",
+        provider: "Amazon Web Services (AWS) Training & Cloud Workshop",
+        duration: "2025 – 2026",
+        description: "Acquired foundational knowledge of AWS Cloud architecture, core services (EC2, S3, Lambda, IAM, VPC), cloud security, pricing models, and scalable cloud application deployment.",
+        image: "/aws_certificate.jpg",
+        type: "Cloud",
+        orientation: "landscape",
     },
     {
         title: "Git & GitHub Workshop",
         provider: "BCA Club of Etech Spark (BCES) with Advanced College of Engineering & Management (ACEM)",
         duration: "January 14 to 16, 2026",
-        description: "Participated and completed the Git & GitHub Workshop — achieving hands-on experience in version control, collaborative development, and repository management using Git & GitHub.",
+        description: "Participated and completed the Git & GitHub Workshop — achieving hands-on experience in version control, collaborative development, Git branching, and repository management.",
         image: "/git_github_certificate.jpg",
-        type: "Certificate",
+        type: "DevOps",
         orientation: "landscape",
+    },
+    {
+        title: "Diploma in Office Management",
+        provider: "Kirtipur Valley Institute — Department of Computer Technologies",
+        duration: "2079-02-06 to 2079-05-10 (BS) | Issued: 2079-08-12 (BS)",
+        description: "Successfully completed the Diploma in Office Management covering Computer Fundamentals, Nepali/English Typing, Microsoft Office Suite (Word, Excel, PowerPoint, Access), Adobe Photoshop, and Web & Internet.",
+        image: "/kirtipur_certificate.jpg",
+        type: "Diploma",
+        orientation: "portrait",
     },
 ];
 
 const CertificateCard = ({ index, title, provider, duration, description, image, type, orientation, onImageClick }) => {
     return (
         <motion.div
-            variants={fadeIn("up", "spring", index * 0.5, 0.75)}
-            className="w-full bg-white dark:bg-tertiary p-6 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-violet-500/50 transition-all duration-300 hover:shadow-2xl flex flex-col relative overflow-hidden border-l-[6px] border-violet-600 dark:border-violet-500 group shadow-lg"
+            variants={fadeIn("up", "spring", index * 0.3, 0.75)}
+            className="w-full bg-white dark:bg-tertiary p-6 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-violet-500/50 transition-all duration-300 hover:shadow-2xl flex flex-col justify-between relative overflow-hidden border-l-[6px] border-violet-600 dark:border-violet-500 group shadow-lg"
         >
             {/* Corner Badge / Ribbon */}
             <div className="absolute top-0 right-0 w-24 h-24 overflow-hidden pointer-events-none z-10">
-                <div className="absolute top-4 -right-8 w-28 py-1.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[9px] font-black text-center uppercase tracking-widest rotate-45 shadow-md">
+                <div className="absolute top-4 -right-8 w-28 py-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-[9px] font-black text-center uppercase tracking-widest rotate-45 shadow-md">
                     {type}
                 </div>
             </div>
 
             <div className="flex-1">
                 {/* Title with dot */}
-                <h3 className="text-2xl font-bold text-violet-600 dark:text-violet-400 mb-5 flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-violet-600 dark:bg-violet-400 inline-block animate-pulse"></span>
-                    {title}
+                <h3 className="text-xl font-bold text-violet-600 dark:text-violet-400 mb-4 flex items-center gap-2 pr-8">
+                    <span className="w-2.5 h-2.5 rounded-full bg-violet-600 dark:bg-violet-400 inline-block animate-pulse flex-shrink-0"></span>
+                    <span>{title}</span>
                 </h3>
 
                 {/* Details */}
-                <div className="space-y-3 mb-6 text-left">
-                    <p className="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+                <div className="space-y-2.5 mb-6 text-left text-xs sm:text-sm">
+                    <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                         <span className="font-extrabold text-gray-900 dark:text-white">Provider: </span>
                         {provider}
                     </p>
-                    <p className="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+                    <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                         <span className="font-extrabold text-gray-900 dark:text-white">Duration: </span>
                         {duration}
                     </p>
-                    <p className="text-gray-600 dark:text-secondary text-[15px] leading-relaxed">
+                    <p className="text-gray-600 dark:text-secondary leading-relaxed">
                         <span className="font-extrabold text-gray-900 dark:text-white">Description: </span>
                         {description}
                     </p>
@@ -67,7 +76,7 @@ const CertificateCard = ({ index, title, provider, duration, description, image,
             {image && (
                 <div
                     onClick={() => onImageClick(image, title, orientation)}
-                    className="relative mt-auto w-full h-72 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 cursor-pointer group/img shadow-sm bg-gray-50 dark:bg-gray-900"
+                    className="relative mt-auto w-full h-64 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 cursor-pointer group/img shadow-sm bg-gray-50 dark:bg-gray-900"
                 >
                     <img
                         src={image}
@@ -100,15 +109,14 @@ const Certificates = () => {
     return (
         <>
             <motion.div variants={textVariant()} className="text-center md:text-left">
-                <p className={`${styles.sectionSubText}`}>My achievements & training</p>
-                {/* Custom Heading to support Light/Dark visibility perfectly */}
+                <p className={`${styles.sectionSubText}`}>Credentials & Achievements</p>
                 <h2 className="text-gray-900 dark:text-white font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] mt-2 relative inline-block">
                     Trainings and Certificates
                     <span className="absolute bottom-[-10px] left-1/2 md:left-0 transform -translate-x-1/2 md:translate-x-0 w-24 h-1 bg-violet-600 dark:bg-violet-400 rounded-full"></span>
                 </h2>
             </motion.div>
 
-            <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
                 {certificates.map((cert, index) => (
                     <CertificateCard 
                         key={`cert-${index}`} 
@@ -154,7 +162,7 @@ const Certificates = () => {
                         />
                         
                         {/* Caption */}
-                        <p className="text-white text-lg font-bold mt-4 tracking-wide text-center">
+                        <p className="text-white text-base sm:text-lg font-bold mt-4 tracking-wide text-center">
                             {selectedTitle} Certificate
                         </p>
                     </div>

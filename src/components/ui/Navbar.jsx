@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { styles } from "../../styles";
-import { FaBars, FaTimes, FaSun, FaMoon } from "react-icons/fa";
+import { FaBars, FaTimes, FaSun, FaMoon, FaSearch, FaFileAlt } from "react-icons/fa";
 
 const navLinks = [
     {
@@ -9,8 +9,12 @@ const navLinks = [
         title: "About",
     },
     {
+        id: "skills",
+        title: "Skills",
+    },
+    {
         id: "work",
-        title: "Work",
+        title: "Experience",
     },
     {
         id: "projects",
@@ -30,25 +34,47 @@ const navLinks = [
     },
 ];
 
-const Navbar = () => {
+const Navbar = ({ onOpenSearch, onOpenResume }) => {
     const [active, setActive] = useState("");
     const [toggle, setToggle] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
+    const location = useLocation();
 
     useEffect(() => {
         const handleScroll = () => {
             const scrollTop = window.scrollY;
-            if (scrollTop > 100) {
+            if (scrollTop > 80) {
                 setScrolled(true);
             } else {
                 setScrolled(false);
+            }
+
+            // Simple active section detection for single-page layout
+            if (location.pathname === "/") {
+                const sections = navLinks
+                    .filter((link) => link.id !== "blog")
+                    .map((link) => document.getElementById(link.id))
+                    .filter(Boolean);
+
+                const scrollPosition = window.scrollY + 200;
+
+                for (let i = sections.length - 1; i >= 0; i--) {
+                    const section = sections[i];
+                    if (section.offsetTop <= scrollPosition) {
+                        const matchingLink = navLinks.find((l) => l.id === section.id);
+                        if (matchingLink) {
+                            setActive(matchingLink.title);
+                            break;
+                        }
+                    }
+                }
             }
         };
 
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [location.pathname]);
 
     useEffect(() => {
         if (theme === "dark") {
@@ -63,180 +89,194 @@ const Navbar = () => {
         setTheme(theme === "dark" ? "light" : "dark");
     };
 
-    // Function to handle navigation for blog
-    const handleBlogClick = () => {
-        setActive("Blog");
-        // If you're using a separate blog page, use:
-        // window.open("https://ishwarawasthi.com.np/blog", "_self");
-        // If you're using a blog section in the same page:
-        // document.getElementById("blog").scrollIntoView({ behavior: "smooth" });
-    };
-
-    // Function to handle CV download
-    const handleDownloadCV = () => {
-        // Replace with your actual CV URL
-        const cvUrl = "/path-to-your-cv.pdf";
-        const link = document.createElement("a");
-        link.href = cvUrl;
-        link.download = "Ishwar_Awasthi_CV.pdf";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    };
-
-    // Function to handle hire me click
     const handleHireMe = () => {
-        setActive("");
-        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        setActive("Contact");
+        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
     };
 
     return (
         <nav
-            className={`${styles.paddingX
-                } w-full flex items-center py-5 fixed top-0 z-20 transition-all duration-300 ${scrolled ? "bg-white/80 dark:bg-primary/80 backdrop-blur-md shadow-lg" : "bg-transparent"
-                }`}
+            className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-30 transition-all duration-300 ${
+                scrolled 
+                    ? "bg-white/85 dark:bg-[#050816]/85 backdrop-blur-md shadow-lg border-b border-gray-200/50 dark:border-white/5" 
+                    : "bg-transparent"
+            }`}
         >
-            <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
+            <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
                 <Link
-                    to='/'
-                    className='flex items-center gap-2'
+                    to="/"
+                    className="flex items-center gap-2 group"
                     onClick={() => {
                         setActive("");
-                        window.scrollTo(0, 0);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                 >
-                    <p className='text-white-100 text-[18px] font-bold cursor-pointer flex'>
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-white font-black text-lg shadow-md group-hover:scale-105 transition-transform">
+                        IA
+                    </div>
+                    <p className="text-gray-900 dark:text-white text-[17px] font-bold cursor-pointer flex items-center">
                         Ishwar&nbsp;
-                        <span className='sm:block hidden'>Awasthi</span>
+                        <span className="sm:inline hidden font-medium text-gray-600 dark:text-gray-300">Awasthi</span>
                     </p>
                 </Link>
 
                 {/* Desktop Navigation */}
-                <div className='hidden lg:flex flex-row gap-8 items-center'>
-                    <ul className='list-none flex flex-row gap-8'>
-                        {navLinks.map((nav) => (
-                            <li
-                                key={nav.id}
-                                className={`${active === nav.title ? "text-gray-900 dark:text-white" : "text-secondary"
-                                    } hover:text-gray-900 dark:hover:text-white text-[18px] font-medium cursor-pointer transition-colors`}
-                                onClick={() => {
-                                    if (nav.id === "blog") {
-                                        handleBlogClick();
-                                    } else {
-                                        setActive(nav.title);
+                <div className="hidden lg:flex flex-row gap-6 items-center">
+                    <ul className="list-none flex flex-row gap-6">
+                        {navLinks.map((nav) => {
+                            const isCurrent = active === nav.title;
+                            return (
+                                <li
+                                    key={nav.id}
+                                    className={`${
+                                        isCurrent 
+                                            ? "text-violet-600 dark:text-violet-400 font-bold" 
+                                            : "text-gray-600 dark:text-secondary font-medium"
+                                    } hover:text-violet-600 dark:hover:text-white text-[15px] cursor-pointer transition-colors relative py-1`}
+                                    onClick={() => {
                                         if (nav.id !== "blog") {
+                                            setActive(nav.title);
                                             document.getElementById(nav.id)?.scrollIntoView({ behavior: "smooth" });
                                         }
-                                    }
-                                }}
-                            >
-                                {nav.id === "blog" ? (
-                                    <Link
-                                        to="/blog"
-                                        className="flex items-center gap-1"
-                                    >
-                                        {nav.title}
-                                    </Link>
-                                ) : (
-                                    <a href={`#${nav.id}`}>{nav.title}</a>
-                                )}
-                            </li>
-                        ))}
+                                    }}
+                                >
+                                    {nav.id === "blog" ? (
+                                        <Link to="/blog">{nav.title}</Link>
+                                    ) : (
+                                        <a href={`#${nav.id}`}>{nav.title}</a>
+                                    )}
+
+                                    {isCurrent && (
+                                        <span className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-violet-600 to-indigo-500 rounded-full" />
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
 
-                    <div className="flex gap-4 items-center">
+                    <div className="flex gap-2.5 items-center pl-2 border-l border-gray-200 dark:border-white/10">
+                        {/* Quick Command Palette Search Button */}
+                        {onOpenSearch && (
+                            <button
+                                onClick={onOpenSearch}
+                                className="p-2 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-700 dark:text-gray-300 transition-all text-sm flex items-center gap-1.5 cursor-pointer"
+                                title="Search (Ctrl + K)"
+                                aria-label="Open Command Search"
+                            >
+                                <FaSearch size={13} className="text-violet-500" />
+                                <kbd className="hidden xl:inline text-[10px] px-1 bg-gray-200 dark:bg-gray-800 rounded font-mono">⌘K</kbd>
+                            </button>
+                        )}
+
                         {/* Theme Toggle Button */}
                         <button
                             onClick={toggleTheme}
-                            className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-amber-500 dark:text-yellow-400 transition-all text-xl hover:scale-110"
+                            className="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-amber-500 dark:text-yellow-400 transition-all text-base cursor-pointer"
                             aria-label="Toggle Theme"
                         >
                             {theme === "dark" ? <FaSun /> : <FaMoon />}
                         </button>
 
+                        {/* Interactive CV Modal Trigger */}
+                        <button
+                            onClick={onOpenResume}
+                            className="flex items-center gap-1.5 border border-gray-300 dark:border-white/15 text-gray-800 dark:text-white px-3.5 py-1.5 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-white/10 transition-all text-[13px] cursor-pointer"
+                        >
+                            <FaFileAlt size={12} className="text-violet-500" />
+                            <span>CV</span>
+                        </button>
+
+                        {/* Hire Me CTA Button */}
                         <button
                             onClick={handleHireMe}
-                            className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-5 py-2 rounded-full font-medium shadow-md hover:shadow-xl hover:scale-105 transition-all text-[16px]"
+                            className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-4 py-1.5 rounded-xl font-semibold shadow-sm hover:shadow-lg hover:shadow-violet-500/30 hover:scale-105 transition-all text-[13px] cursor-pointer"
                         >
                             Hire Me
-                        </button>
-                        <button
-                            onClick={handleDownloadCV}
-                            className="border border-gray-900 dark:border-white/20 text-gray-900 dark:text-white px-5 py-2 rounded-full font-medium hover:bg-black/5 dark:hover:bg-white/10 transition-all text-[16px]"
-                        >
-                            CV
                         </button>
                     </div>
                 </div>
 
                 {/* Mobile Navigation */}
-                <div className='lg:hidden flex flex-1 justify-end items-center gap-4'>
+                <div className="lg:hidden flex items-center gap-2">
+                    {onOpenSearch && (
+                        <button
+                            onClick={onOpenSearch}
+                            className="p-2 rounded-lg bg-gray-100 dark:bg-white/5 text-violet-500"
+                            aria-label="Open search"
+                        >
+                            <FaSearch size={14} />
+                        </button>
+                    )}
+
                     <button
                         onClick={toggleTheme}
-                        className="text-amber-500 dark:text-yellow-400 text-[20px] cursor-pointer hover:scale-110 transition-transform"
+                        className="p-2 text-amber-500 dark:text-yellow-400 text-lg cursor-pointer"
+                        aria-label="Toggle theme"
                     >
                         {theme === "dark" ? <FaSun /> : <FaMoon />}
                     </button>
 
                     <div
-                        className="text-gray-900 dark:text-white text-[24px] cursor-pointer z-30"
+                        className="text-gray-900 dark:text-white text-xl cursor-pointer p-1"
                         onClick={() => setToggle(!toggle)}
+                        aria-label="Toggle menu"
                     >
                         {toggle ? <FaTimes /> : <FaBars />}
                     </div>
 
+                    {/* Mobile Drawer Menu */}
                     <div
-                        className={`${!toggle ? "hidden" : "flex"
-                            } p-6 bg-white dark:bg-black absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl sidebar shadow-xl border border-gray-200 dark:border-gray-800`}
+                        className={`${
+                            !toggle ? "hidden" : "flex"
+                        } p-6 bg-white dark:bg-[#151030] absolute top-16 right-0 mx-4 my-2 min-w-[220px] z-40 rounded-2xl sidebar shadow-2xl border border-gray-200 dark:border-gray-800 flex-col gap-4`}
                     >
-                        <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
+                        <ul className="list-none flex flex-col gap-3">
                             {navLinks.map((nav) => (
                                 <li
                                     key={nav.id}
-                                    className={`font-poppins font-medium cursor-pointer text-[16px] ${active === nav.title ? "text-gray-900 dark:text-white" : "text-secondary"
-                                        }`}
+                                    className={`font-medium cursor-pointer text-[15px] ${
+                                        active === nav.title ? "text-violet-600 dark:text-violet-400 font-bold" : "text-gray-700 dark:text-secondary"
+                                    }`}
                                     onClick={() => {
-                                        setToggle(!toggle);
-                                        if (nav.id === "blog") {
-                                            handleBlogClick();
-                                        } else {
+                                        setToggle(false);
+                                        if (nav.id !== "blog") {
                                             setActive(nav.title);
-                                            if (nav.id !== "blog") {
-                                                document.getElementById(nav.id)?.scrollIntoView({ behavior: "smooth" });
-                                            }
+                                            document.getElementById(nav.id)?.scrollIntoView({ behavior: "smooth" });
                                         }
                                     }}
                                 >
                                     {nav.id === "blog" ? (
-                                        <Link
-                                            to="/blog"
-                                            className="flex items-center gap-1"
-                                        >
-                                            {nav.title}
-                                        </Link>
+                                        <Link to="/blog">{nav.title}</Link>
                                     ) : (
                                         <a href={`#${nav.id}`}>{nav.title}</a>
                                     )}
                                 </li>
                             ))}
-                            <li className="w-full h-[1px] bg-gray-300 dark:bg-white/10 my-1"></li>
-                            <li>
-                                <button
-                                    onClick={handleHireMe}
-                                    className="w-full text-left text-[16px] font-medium text-secondary hover:text-gray-900 dark:hover:text-white"
-                                >
-                                    Hire Me
-                                </button>
-                            </li>
-                            <li>
-                                <button
-                                    onClick={handleDownloadCV}
-                                    className="w-full text-left text-[16px] font-medium text-secondary hover:text-gray-900 dark:hover:text-white"
-                                >
-                                    Download CV
-                                </button>
-                            </li>
                         </ul>
+
+                        <div className="w-full h-[1px] bg-gray-200 dark:bg-white/10 my-1"></div>
+
+                        <div className="flex flex-col gap-2">
+                            <button
+                                onClick={() => {
+                                    setToggle(false);
+                                    if (onOpenResume) onOpenResume();
+                                }}
+                                className="w-full py-2 px-3 text-center rounded-xl bg-gray-100 dark:bg-white/5 text-gray-900 dark:text-white text-sm font-semibold flex items-center justify-center gap-2"
+                            >
+                                <FaFileAlt size={12} className="text-violet-500" />
+                                <span>Preview Resume / CV</span>
+                            </button>
+                            <button
+                                onClick={() => {
+                                    setToggle(false);
+                                    handleHireMe();
+                                }}
+                                className="w-full py-2 px-3 text-center rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-sm font-bold shadow"
+                            >
+                                Hire Me
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
