@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FaBars, FaFileAlt, FaTimes } from "react-icons/fa";
+
 import { styles } from "../../styles";
-import { FaBars, FaTimes, FaFileAlt } from "react-icons/fa";
 
 const navLinks = [
     { id: "about", title: "About" },
     { id: "skills", title: "Skills" },
     { id: "work", title: "Experience" },
-    { id: "projects", title: "Projects" },
+    { id: "projects", title: "Work" },
     { id: "certificates", title: "Certificates" },
     { id: "blog", title: "Blog" },
     { id: "contact", title: "Contact" },
@@ -15,181 +16,180 @@ const navLinks = [
 
 const Navbar = () => {
     const [active, setActive] = useState("");
-    const [toggle, setToggle] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
+    const navigate = useNavigate();
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 80);
-
-            if (location.pathname === "/") {
-                const sections = navLinks
-                    .filter((link) => link.id !== "blog")
-                    .map((link) => document.getElementById(link.id))
-                    .filter(Boolean);
-
-                const scrollPosition = 200;
-
-                for (let i = sections.length - 1; i >= 0; i--) {
-                    const section = sections[i];
-                    if (section.getBoundingClientRect().top <= scrollPosition) {
-                        const matchingLink = navLinks.find((l) => l.id === section.id);
-                        if (matchingLink) {
-                            setActive(matchingLink.title);
-                            break;
-                        }
-                    }
-                }
+            setScrolled(window.scrollY > 24);
+            if (location.pathname !== "/") {
+                setActive(location.pathname.startsWith("/blog") ? "Blog" : "");
+                return;
             }
+
+            const sections = navLinks
+                .filter((link) => link.id !== "blog")
+                .map((link) => document.getElementById(link.id))
+                .filter(Boolean);
+            const currentSection = sections
+                .filter((section) => section.getBoundingClientRect().top <= 180)
+                .pop();
+            const currentLink = navLinks.find((link) => link.id === currentSection?.id);
+            setActive(currentLink?.title ?? "");
         };
 
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, [location.pathname]);
 
-    const handleHireMe = () => {
-        setActive("Contact");
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    const goToSection = (sectionId) => {
+        setMenuOpen(false);
+        if (location.pathname !== "/") {
+            navigate(`/#${sectionId}`);
+            return;
+        }
+
+        setActive(navLinks.find((link) => link.id === sectionId)?.title ?? "");
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    };
+
+    const handleHireMe = () => goToSection("contact");
+
+    const renderNavigationLink = (nav) => {
+        const isCurrent = active === nav.title;
+        const className = `relative py-2 text-sm font-semibold transition-colors ${
+            isCurrent ? "text-[var(--accent)]" : "text-secondary hover:text-white-100"
+        }`;
+
+        if (nav.id === "blog") {
+            return (
+                <Link
+                    to="/blog"
+                    onClick={() => setMenuOpen(false)}
+                    className={className}
+                    aria-current={isCurrent ? "page" : undefined}
+                >
+                    {nav.title}
+                    {isCurrent && <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent)]" />}
+                </Link>
+            );
+        }
+
+        if (location.pathname !== "/") {
+            return (
+                <Link
+                    to={`/#${nav.id}`}
+                    onClick={() => setMenuOpen(false)}
+                    className={className}
+                >
+                    {nav.title}
+                </Link>
+            );
+        }
+
+        return (
+            <a
+                href={`#${nav.id}`}
+                onClick={(event) => {
+                    event.preventDefault();
+                    goToSection(nav.id);
+                }}
+                className={className}
+            >
+                {nav.title}
+                {isCurrent && <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent)]" />}
+            </a>
+        );
     };
 
     return (
         <nav
-            className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-40 transition-all duration-300 ${scrolled
-                    ? "bg-primary/95 backdrop-blur-xl border-b border-black-100 shadow-sm"
-                    : "bg-transparent"
-                }`}
+            aria-label="Main navigation"
+            className={`${styles.paddingX} fixed top-0 z-40 w-full border-b transition-colors duration-300 ${
+                scrolled
+                    ? "border-[var(--black-100)] bg-primary/95 shadow-sm backdrop-blur-xl"
+                    : "border-transparent bg-primary/75 backdrop-blur-md"
+            }`}
         >
-            <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
+            <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-5">
                 <Link
                     to="/"
-                    className="flex items-center gap-2"
+                    className="shrink-0 text-[15px] font-bold tracking-tight text-white-100"
                     onClick={() => {
                         setActive("");
+                        setMenuOpen(false);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                 >
-                    <p className="text-white-100 text-[17px] font-bold">
-                        Ishwar Awasthi
-                    </p>
+                    Ishwar Awasthi
                 </Link>
 
-                {/* Desktop Navigation */}
-                <div className="hidden lg:flex flex-row gap-6 items-center">
-                    <ul className="list-none flex flex-row gap-6">
-                        {navLinks.map((nav) => {
-                            const isCurrent = active === nav.title;
-                            return (
-                                <li
-                                    key={nav.id}
-                                    className={`${isCurrent
-                                            ? "text-white-100 font-bold"
-                                            : "text-secondary font-medium"
-                                        } hover:text-white-100 text-[15px] cursor-pointer transition-colors relative py-1`}
-                                    onClick={() => {
-                                        if (nav.id !== "blog") {
-                                            setActive(nav.title);
-                                            document.getElementById(nav.id)?.scrollIntoView({ behavior: "smooth" });
-                                        }
-                                    }}
-                                >
-                                    {nav.id === "blog" ? (
-                                        <Link to="/blog">{nav.title}</Link>
-                                    ) : (
-                                        <a href={`#${nav.id}`}>{nav.title}</a>
-                                    )}
-
-                                    {isCurrent && (
-                                        <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[var(--accent)] rounded-full" />
-                                    )}
-                                </li>
-                            );
-                        })}
+                <div className="hidden items-center gap-6 lg:flex">
+                    <ul className="flex items-center gap-4 xl:gap-5">
+                        {navLinks.map((nav) => (
+                            <li key={nav.id}>{renderNavigationLink(nav)}</li>
+                        ))}
                     </ul>
-
-                    <div className="flex gap-2.5 items-center pl-2 border-l border-black-100">
+                    <div className="flex items-center gap-2 border-l border-[var(--black-100)] pl-5">
                         <a
                             href="/resource/Ishwar_Awasthi_CV.pdf"
-                            download="Download CV.pdf"
-                            className="flex items-center gap-1.5 whitespace-nowrap border border-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white text-[var(--accent-blue)] px-3.5 py-1.5 rounded-lg font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] text-[13px]"
+                            download="Ishwar_Awasthi_CV.pdf"
+                            className="inline-flex items-center gap-2 rounded-full border border-[var(--black-100)] px-3.5 py-2 text-xs font-semibold text-secondary transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                             <FaFileAlt size={12} />
-                            <span>Download CV</span>
+                            CV
                         </a>
-
                         <button
+                            type="button"
                             onClick={handleHireMe}
-                            className="bg-[var(--accent)] text-white px-4 py-1.5 rounded-lg font-semibold hover:bg-[var(--accent-blue)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] text-[13px] cursor-pointer"
+                            className="rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--accent-blue)]"
                         >
-                            Hire Me
+                            Let’s talk
                         </button>
                     </div>
                 </div>
 
-                {/* Mobile Navigation */}
-                <div className="lg:hidden flex items-center gap-2">
+                <button
+                    type="button"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--black-100)] text-[var(--accent)] transition-colors hover:bg-tertiary lg:hidden"
+                    onClick={() => setMenuOpen((open) => !open)}
+                    aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-navigation"
+                >
+                    {menuOpen ? <FaTimes size={16} /> : <FaBars size={16} />}
+                </button>
+            </div>
+
+            <div
+                id="mobile-navigation"
+                className={`${menuOpen ? "flex" : "hidden"} absolute left-4 right-4 top-[4.75rem] flex-col gap-5 rounded-2xl border border-[var(--black-100)] bg-tertiary p-5 shadow-xl lg:hidden`}
+            >
+                <ul className="grid grid-cols-2 gap-x-5 gap-y-2">
+                    {navLinks.map((nav) => (
+                        <li key={nav.id}>{renderNavigationLink(nav)}</li>
+                    ))}
+                </ul>
+                <div className="flex gap-2 border-t border-[var(--black-100)] pt-4">
+                    <a
+                        href="/resource/Ishwar_Awasthi_CV.pdf"
+                        download="Ishwar_Awasthi_CV.pdf"
+                        onClick={() => setMenuOpen(false)}
+                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--black-100)] px-4 py-2.5 text-sm font-semibold text-secondary"
+                    >
+                        <FaFileAlt size={13} />
+                        Download CV
+                    </a>
                     <button
                         type="button"
-                        className="text-[var(--accent)] text-xl cursor-pointer p-1"
-                        onClick={() => setToggle(!toggle)}
-                        aria-label="Toggle menu"
-                        aria-expanded={toggle}
-                        aria-controls="mobile-navigation"
+                        onClick={handleHireMe}
+                        className="flex-1 rounded-full bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-white"
                     >
-                        {toggle ? <FaTimes /> : <FaBars />}
+                        Let’s talk
                     </button>
-
-                    {/* Mobile Drawer Menu */}
-                    <div
-                        id="mobile-navigation"
-                        className={`${!toggle ? "hidden" : "flex"
-                            } p-6 bg-primary absolute top-16 right-0 mx-4 my-2 min-w-[220px] z-50 rounded-xl border border-black-100 flex-col gap-4`}
-                    >
-                        <ul className="list-none flex flex-col gap-3">
-                            {navLinks.map((nav) => (
-                                <li
-                                    key={nav.id}
-                                    className={`font-medium cursor-pointer text-[15px] ${active === nav.title ? "text-white-100 font-bold" : "text-secondary"
-                                        }`}
-                                    onClick={() => {
-                                        setToggle(false);
-                                        if (nav.id !== "blog") {
-                                            setActive(nav.title);
-                                            document.getElementById(nav.id)?.scrollIntoView({ behavior: "smooth" });
-                                        }
-                                    }}
-                                >
-                                    {nav.id === "blog" ? (
-                                        <Link to="/blog">{nav.title}</Link>
-                                    ) : (
-                                        <a href={`#${nav.id}`}>{nav.title}</a>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-
-                        <div className="w-full h-[1px] bg-black-100 my-1"></div>
-
-                        <a
-                            href="/resource/Ishwar_Awasthi_CV.pdf"
-                            download="Download CV.pdf"
-                            onClick={() => setToggle(false)}
-                            className="w-full py-2 px-3 text-center rounded-lg border border-black-100 text-white-100 text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.98]"
-                        >
-                            <FaFileAlt size={12} />
-                            <span>Download CV</span>
-                        </a>
-
-                        <button
-                            onClick={() => {
-                                setToggle(false);
-                                handleHireMe();
-                            }}
-                            className="w-full py-2 px-3 text-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold hover:bg-[var(--accent-blue)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
-                        >
-                            Hire Me
-                        </button>
-                    </div>
                 </div>
             </div>
         </nav>

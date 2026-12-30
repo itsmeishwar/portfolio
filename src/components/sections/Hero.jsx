@@ -62,7 +62,7 @@ const Hero = () => {
     }, [prefersReducedMotion]);
 
     return (
-        <section ref={ref} className="relative mx-auto min-h-[92svh] w-full">
+        <section id="top" ref={ref} className="relative mx-auto min-h-[92svh] w-full">
             <div className={`${styles.paddingX} relative mx-auto flex min-h-[92svh] max-w-7xl flex-col items-center justify-between gap-10 pt-28 lg:flex-row lg:gap-16 lg:pt-20`}>
                 {/* Left Column - Content */}
                 <motion.div

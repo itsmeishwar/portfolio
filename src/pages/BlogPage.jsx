@@ -1,10 +1,12 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { styles } from '../styles';
-import { blogPosts } from '../data/blogData';
-import { FaArrowLeft } from 'react-icons/fa';
-import Background from '../components/ui/Background';
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+
+import { blogPosts } from "../data/blogData";
+import Background from "../components/ui/Background";
+import Footer from "../components/ui/Footer";
+import Navbar from "../components/ui/Navbar";
+import SectionHeading from "../components/ui/SectionHeading";
 
 const BlogPage = () => {
     useEffect(() => {
@@ -12,59 +14,57 @@ const BlogPage = () => {
     }, []);
 
     return (
-        <div className='min-h-screen relative z-0'>
+        <div className="relative z-0 min-h-screen">
             <Background />
-            <div className={`${styles.padding} max-w-7xl mx-auto relative z-10`}>
-                <Link to="/" className="inline-flex items-center gap-2 text-secondary hover:text-white-100 mb-8 transition-colors">
-                    <FaArrowLeft /> Back to home
-                </Link>
+            <Navbar />
+            <main className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-32 sm:px-16 sm:pt-36">
+                <SectionHeading
+                    eyebrow="Blog"
+                    title="Writing on design and development."
+                    description="Practical notes from building interfaces, shaping product flows, and learning along the way."
+                    className="max-w-3xl"
+                />
 
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-12"
-                >
-                    <p className={styles.sectionSubText}>Notes &amp; practice</p>
-                    <h2 className="section-title mt-3">Writing about design and code.</h2>
-                </motion.div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     {blogPosts.map((post, index) => (
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: index * 0.08 }}
-                            whileHover={{ y: -4 }}
+                        <motion.article
                             key={post.id}
-                            className="border-t border-[var(--black-100)] py-6 hover:border-[var(--accent)] transition-colors flex flex-col h-full group"
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.4, delay: index * 0.07 }}
+                            className="flex h-full flex-col rounded-2xl border border-[var(--black-100)] bg-tertiary/90 p-6 sm:p-7"
                         >
-                            <span className="text-secondary text-sm">{post.category}</span>
-
-                            <h3 className="text-xl font-bold text-white-100 mt-3 mb-2">
+                            <div className="flex items-center justify-between gap-4">
+                                <span className="rounded-full bg-[var(--black-200)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)]">
+                                    {post.category}
+                                </span>
+                                <span className="font-display text-xl text-[var(--accent-coral)]">
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+                            </div>
+                            <h2 className="mt-6 font-display text-2xl leading-tight text-white-100">
                                 {post.title}
-                            </h3>
-
-                            <p className="text-secondary mb-6 flex-grow">
+                            </h2>
+                            <p className="mt-3 flex-1 text-sm leading-7 text-secondary">
                                 {post.excerpt}
                             </p>
-
-                            <div className="flex items-center justify-between mt-auto">
-                                <span className="text-secondary text-sm">{post.readTime}</span>
+                            <div className="mt-7 flex items-center justify-between gap-4 border-t border-[var(--black-100)] pt-4 text-xs text-secondary">
+                                <div className="flex flex-col gap-1">
+                                    <time>{post.date}</time>
+                                    <span>{post.readTime}</span>
+                                </div>
                                 <Link
                                     to={`/blog/${post.id}`}
-                                    className="text-[var(--accent-blue)] hover:text-[var(--accent)] transition-colors flex items-center gap-2"
+                                    className="inline-flex items-center gap-2 font-bold text-[var(--accent)] transition-colors hover:text-[var(--accent-coral)]"
                                 >
-                                    Read
-                                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                    </svg>
+                                    Read article <span aria-hidden="true">→</span>
                                 </Link>
                             </div>
-                        </motion.div>
+                        </motion.article>
                     ))}
                 </div>
-            </div>
+            </main>
+            <Footer />
         </div>
     );
 };
