@@ -23,10 +23,13 @@ describe("bird flock interaction", () => {
         const bird = makeBird();
         const pointer = { x: 200, y: 200, active: true, down: true, scatterUntil: 0, speed: 0 };
 
-        updateBirds([bird], pointer, 100, 1, 800, 600);
+        for (let frame = 1; frame <= 90; frame += 1) {
+            updateBirds([bird], pointer, frame * 16.67, 1, 800, 600);
+        }
 
-        expect(bird.y).toBeGreaterThan(100);
-        expect(bird.x).toBeCloseTo(200);
+        const orbitDistance = Math.hypot(bird.x - pointer.x, bird.y - pointer.y);
+        expect(orbitDistance).toBeGreaterThan(26);
+        expect(orbitDistance).toBeLessThan(45);
     });
 
     it("pushes nearby birds away while the pointer moves", () => {

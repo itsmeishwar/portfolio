@@ -52,20 +52,36 @@ const Background = () => {
         const draw = (time) => {
             context.clearRect(0, 0, width, height);
             birds.forEach((bird) => {
-                const wing = Math.sin(time * 0.012 + bird.phase) * 0.22;
                 const heading = Math.atan2(bird.vy, bird.vx);
+                const wing = Math.sin(time * 0.014 + bird.phase) * 0.3;
 
                 context.save();
                 context.translate(bird.x, bird.y);
                 context.rotate(heading);
                 context.strokeStyle = bird.color;
-                context.globalAlpha = 0.82;
-                context.lineWidth = 1.6;
+                context.fillStyle = bird.color;
+                context.globalAlpha = pointer.down ? 0.95 : time < pointer.scatterUntil ? 0.82 : 0.64;
+                context.lineWidth = 0.65;
                 context.lineCap = "round";
                 context.beginPath();
-                context.moveTo(-bird.size, 0);
-                context.quadraticCurveTo(-bird.size * 0.35, -bird.size * (0.72 + wing), 0, 0);
-                context.quadraticCurveTo(bird.size * 0.35, -bird.size * (0.72 + wing), bird.size, 0);
+                context.moveTo(bird.size * 1.25, 0);
+                context.quadraticCurveTo(bird.size * 0.4, -bird.size * 0.12, 0, 0);
+                context.quadraticCurveTo(
+                    -bird.size * 0.55,
+                    -bird.size * (0.75 + wing),
+                    -bird.size * 1.55,
+                    -bird.size * (0.92 + wing)
+                );
+                context.lineTo(-bird.size * 1.05, -bird.size * (0.42 + wing));
+                context.lineTo(-bird.size * 1.55, -bird.size * 0.2);
+                context.lineTo(-bird.size * 0.62, -bird.size * 0.08);
+                context.quadraticCurveTo(-bird.size * 0.22, bird.size * 0.24, -bird.size * 0.95, bird.size * 0.66);
+                context.lineTo(-bird.size * 0.12, bird.size * 0.24);
+                context.quadraticCurveTo(bird.size * 0.35, bird.size * 0.2, bird.size * 0.75, bird.size * 0.42);
+                context.lineTo(bird.size * 0.42, bird.size * 0.05);
+                context.quadraticCurveTo(bird.size * 0.8, -bird.size * 0.1, bird.size * 1.25, 0);
+                context.closePath();
+                context.fill();
                 context.stroke();
                 context.restore();
             });
@@ -101,9 +117,13 @@ const Background = () => {
 
         const handlePointerDown = (event) => {
             if (event.pointerType === "mouse" && event.button !== 0) return;
-            handlePointerMove(event);
+            const position = getPointerPosition(event);
+            pointer.x = position.x;
+            pointer.y = position.y;
+            pointer.active = true;
             pointer.down = true;
             pointer.scatterUntil = 0;
+            pointer.speed = 0;
         };
 
         const handlePointerUp = () => {
@@ -113,8 +133,7 @@ const Background = () => {
             scatterBirds(birds, pointer.x, pointer.y, 0.75);
         };
 
-        const handlePointerLeave = (event) => {
-            if (event.relatedTarget) return;
+        const handlePointerLeave = () => {
             pointer.active = false;
             pointer.down = false;
         };
@@ -131,7 +150,8 @@ const Background = () => {
         window.addEventListener("pointerdown", handlePointerDown);
         window.addEventListener("pointerup", handlePointerUp);
         window.addEventListener("pointercancel", handlePointerUp);
-        window.addEventListener("pointerout", handlePointerLeave);
+        window.addEventListener("pointerleave", handlePointerLeave);
+        window.addEventListener("blur", handlePointerLeave);
         frameId = window.requestAnimationFrame(animate);
 
         return () => {
@@ -141,7 +161,8 @@ const Background = () => {
             window.removeEventListener("pointerdown", handlePointerDown);
             window.removeEventListener("pointerup", handlePointerUp);
             window.removeEventListener("pointercancel", handlePointerUp);
-            window.removeEventListener("pointerout", handlePointerLeave);
+            window.removeEventListener("pointerleave", handlePointerLeave);
+            window.removeEventListener("blur", handlePointerLeave);
         };
     }, []);
 

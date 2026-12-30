@@ -67,8 +67,8 @@
 
 .bird-background canvas {
   pointer-events: none !important;
-  opacity: 0.72;
-  filter: saturate(1.05);
+  opacity: 0.82;
+  filter: saturate(1.15);
 }
 
 .bird-background {
