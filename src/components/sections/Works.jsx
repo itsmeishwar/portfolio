@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { styles } from "../../styles";
 import { SectionWrapper } from "../../hoc";
@@ -102,26 +103,33 @@ const ProjectCard = ({ project, index, onSelect }) => {
             transition={{ duration: 0.3, delay: index * 0.08 }}
             className="w-full flex"
         >
-            <div className="bg-tertiary/75 backdrop-blur-sm p-5 rounded-xl border border-black-100 hover:border-white-100 transition-all duration-300 hover:-translate-y-1 flex flex-col h-full w-full">
-                <div
+            <div className="bg-tertiary/90 p-5 rounded-xl border border-black-100 hover:border-[var(--accent-blue)] transition-all duration-300 hover:-translate-y-1 flex flex-col h-full w-full">
+                <button
+                    type="button"
                     onClick={() => onSelect(project)}
+                    aria-label={`View ${project.name} details`}
                     className="relative w-full h-[160px] flex-shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black-100 flex flex-col items-center justify-center gap-3"
                 >
-                    <Icon size={30} className="text-white-100" />
+                    <Icon size={30} className="text-[var(--accent-blue)]" />
                     <p className="text-white-100 font-bold text-base text-center px-4">
                         {project.name}
                     </p>
-                </div>
+                </button>
 
                 <div className="mt-5 flex flex-col flex-1">
-                    <h3
+                    <button
+                        type="button"
                         onClick={() => onSelect(project)}
-                        className="text-white-100 font-bold text-[18px] cursor-pointer hover:text-secondary transition-colors"
+                        className="text-left text-white-100 font-bold text-[18px] cursor-pointer hover:text-[var(--accent)] transition-colors"
                     >
                         {project.name}
-                    </h3>
-                    <p className="mt-2 text-secondary text-[14px] leading-relaxed flex-1">
+                    </button>
+                    <p className="mt-2 text-secondary text-[14px] leading-relaxed">
                         {project.description}
+                    </p>
+
+                    <p className="mt-3 text-[12px] font-semibold text-[var(--accent)]">
+                        {project.keyFeatures.slice(0, 2).join(" · ")}
                     </p>
 
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -140,14 +148,14 @@ const ProjectCard = ({ project, index, onSelect }) => {
                             href={project.source_code_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-white-100 text-white-100 hover:bg-white-100 hover:text-primary text-[12px] font-semibold transition-colors"
+                            className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-[var(--accent-blue)] text-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white text-[12px] font-semibold transition-colors"
                         >
                             <FaGithub size={14} />
                             Code
                         </a>
                         <button
                             onClick={() => onSelect(project)}
-                            className="flex-1 py-2.5 px-3 rounded-lg bg-white-100 text-primary hover:opacity-80 text-[12px] font-semibold transition-opacity cursor-pointer"
+                            className="flex-1 py-2.5 px-3 rounded-lg bg-[var(--accent)] text-white hover:bg-[var(--accent-blue)] text-[12px] font-semibold transition-colors cursor-pointer"
                         >
                             Details
                         </button>
@@ -161,7 +169,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
 const ProjectModal = ({ project, onClose }) => {
     if (!project) return null;
 
-    return (
+    return createPortal(
         <AnimatePresence>
             <div
                 className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
@@ -229,7 +237,7 @@ const ProjectModal = ({ project, onClose }) => {
                                 href={project.source_code_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg border border-white-100 text-white-100 hover:bg-white-100 hover:text-primary font-bold text-sm transition-colors"
+                                className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg border border-[var(--accent-blue)] text-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white font-bold text-sm transition-colors"
                             >
                                 <FaGithub size={16} />
                                 View source on GitHub
@@ -238,7 +246,8 @@ const ProjectModal = ({ project, onClose }) => {
                     </div>
                 </motion.div>
             </div>
-        </AnimatePresence>
+        </AnimatePresence>,
+        document.body
     );
 };
 
@@ -253,8 +262,8 @@ const Works = () => {
     return (
         <>
             <motion.div variants={textVariant()}>
-                <p className={styles.sectionSubText}>Work</p>
-                <h2 className={styles.sectionHeadText}>Projects</h2>
+                <p className={styles.sectionSubText}>Selected work</p>
+                <h2 className={styles.sectionHeadText}>Things I have built</h2>
             </motion.div>
 
             <motion.div
@@ -266,7 +275,7 @@ const Works = () => {
                         key={cat.id}
                         onClick={() => setActiveTab(cat.id)}
                         className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${activeTab === cat.id
-                                ? "bg-white-100 text-primary"
+                                ? "bg-[var(--accent)] text-white"
                                 : "border border-black-100 text-secondary hover:text-white-100"
                             }`}
                     >

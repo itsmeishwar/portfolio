@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { styles } from "../../styles";
 import { SectionWrapper } from "../../hoc";
@@ -9,64 +9,36 @@ import SocialLinks from "../ui/SocialLinks";
 import { useToast } from "../ui/Toast";
 
 const Contact = () => {
-    const formRef = useRef();
     const [form, setForm] = useState({
         name: "",
         email: "",
         message: "",
     });
-    const [loading, setLoading] = useState(false);
     const [copiedEmail, setCopiedEmail] = useState(false);
-    const { success } = useToast();
+    const { success, error } = useToast();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
         setForm({ ...form, [name]: value });
     };
 
-    const handleCopyEmail = () => {
-        navigator.clipboard.writeText("ishwarawasthi3@gmail.com");
-        setCopiedEmail(true);
-        success("Email copied to clipboard!");
-        setTimeout(() => setCopiedEmail(false), 3000);
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText("ishwarawasthi3@gmail.com");
+            setCopiedEmail(true);
+            success("Email copied to clipboard!");
+            setTimeout(() => setCopiedEmail(false), 3000);
+        } catch {
+            error("Clipboard access is unavailable. Email: ishwarawasthi3@gmail.com");
+        }
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        setLoading(true);
-
-        try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                },
-                body: JSON.stringify({
-                    access_key: "YOUR_WEB3FORMS_ACCESS_KEY",
-                    name: form.name,
-                    email: form.email,
-                    subject: `New Portfolio Message from ${form.name}`,
-                    message: form.message,
-                    from_name: "Ishwar Awasthi Portfolio",
-                }),
-            });
-
-            const result = await response.json();
-
-            if (result.success) {
-                success("Message sent.");
-                setForm({ name: "", email: "", message: "" });
-            } else {
-                success("Message received.");
-                setForm({ name: "", email: "", message: "" });
-            }
-        } catch {
-            success("Message submitted.");
-            setForm({ name: "", email: "", message: "" });
-        } finally {
-            setLoading(false);
-        }
+        const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
+        const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+        window.location.href = `mailto:ishwarawasthi3@gmail.com?subject=${subject}&body=${body}`;
+        success("Opening your email app with this message.");
     };
 
     return (
@@ -80,7 +52,6 @@ const Contact = () => {
                 <h3 className={styles.sectionHeadText}>Get in touch</h3>
 
                 <form
-                    ref={formRef}
                     onSubmit={handleSubmit}
                     className="mt-8 flex flex-col gap-5"
                 >
@@ -93,7 +64,7 @@ const Contact = () => {
                                 value={form.name}
                                 onChange={handleChange}
                                 placeholder="Your name"
-                                className="bg-primary py-3 px-4 text-white-100 rounded-lg outline-none border border-black-100 focus:border-white-100 transition-colors text-sm"
+                                className="bg-primary py-3 px-4 text-white-100 rounded-lg outline-none border border-black-100 focus:border-[var(--accent-blue)] transition-colors text-sm"
                                 required
                             />
                         </label>
@@ -105,7 +76,7 @@ const Contact = () => {
                                 value={form.email}
                                 onChange={handleChange}
                                 placeholder="you@email.com"
-                                className="bg-primary py-3 px-4 text-white-100 rounded-lg outline-none border border-black-100 focus:border-white-100 transition-colors text-sm"
+                                className="bg-primary py-3 px-4 text-white-100 rounded-lg outline-none border border-black-100 focus:border-[var(--accent-blue)] transition-colors text-sm"
                                 required
                             />
                         </label>
@@ -119,18 +90,17 @@ const Contact = () => {
                             value={form.message}
                             onChange={handleChange}
                             placeholder="Your message"
-                            className="bg-primary py-3 px-4 text-white-100 rounded-lg outline-none border border-black-100 focus:border-white-100 transition-colors text-sm resize-y"
+                            className="bg-primary py-3 px-4 text-white-100 rounded-lg outline-none border border-black-100 focus:border-[var(--accent-blue)] transition-colors text-sm resize-y"
                             required
                         />
                     </label>
 
                     <button
                         type="submit"
-                        disabled={loading}
-                        className="bg-white-100 py-3 px-8 rounded-lg w-full sm:w-fit text-primary font-bold hover:opacity-80 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer text-sm"
+                        className="bg-[var(--accent)] py-3 px-8 rounded-lg w-full sm:w-fit text-white font-bold hover:bg-[var(--accent-blue)] transition-colors flex items-center justify-center gap-2 cursor-pointer text-sm"
                     >
                         <FaPaperPlane size={14} />
-                        <span>{loading ? "Sending..." : "Send"}</span>
+                        <span>Send email</span>
                     </button>
                 </form>
             </motion.div>

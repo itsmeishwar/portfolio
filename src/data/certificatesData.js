@@ -1,6 +1,5 @@
-// Certificate data extracted from the PDF files in /certificates.
-// The PDFs live in the root `certificates/` folder;
-// Vite copies `public/certificates/` into the build output.
+// Certificate data extracted from the PDF files in /public/certificates.
+// Vite serves these PDFs directly from public/certificates.
 export const certificates = [
     {
         title: "Google UX Design Professional Certificate",
@@ -8,7 +7,7 @@ export const certificates = [
         date: "Sep 12, 2026",
         courses: 8,
         verifyUrl: "https://coursera.org/verify/R95N3XSRPY0V",
-        file: "/certificates/Coursera  R95N3XSRPY0V.pdf",
+        file: "/certificates/Coursera R95N3XSRPY0V.pdf",
         program: true,
     },
     {
@@ -17,7 +16,7 @@ export const certificates = [
         date: "Sep 8, 2026",
         courses: 13,
         verifyUrl: "https://coursera.org/verify/QQC6GLSHQFNP",
-        file: "/certificates/Coursera  QQC6GLSHQFNP.pdf",
+        file: "/certificates/Coursera QQC6GLSHQFNP.pdf",
         program: true,
     },
     {
@@ -26,7 +25,7 @@ export const certificates = [
         date: "Sep 6, 2026",
         courses: 7,
         verifyUrl: "https://coursera.org/verify/X78TNNVMTSG7",
-        file: "/certificates/Coursera  X78TNNVMTSG7.pdf",
+        file: "/certificates/Coursera X78TNNVMTSG7.pdf",
         program: true,
     },
     {
@@ -35,7 +34,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 4,
         verifyUrl: "https://coursera.org/verify/LFZ0LFJIMAZ4",
-        file: "/certificates/Coursera  LFZ0LFJIMAZ4.pdf",
+        file: "/certificates/Coursera LFZ0LFJIMAZ4.pdf",
         program: true,
     },
     {
@@ -44,7 +43,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 3,
         verifyUrl: "https://coursera.org/verify/BVJVTOOCR0YK",
-        file: "/certificates/Coursera  BVJVTOOCR0YK.pdf",
+        file: "/certificates/Coursera BVJVTOOCR0YK.pdf",
         program: true,
     },
     {
@@ -53,7 +52,7 @@ export const certificates = [
         date: "Jan 28, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/HCA5Z9KFQCY0",
-        file: "/certificates/Coursera  HCA5Z9KFQCY0.pdf",
+        file: "/certificates/Coursera HCA5Z9KFQCY0.pdf",
         program: true,
     },
     {
@@ -62,7 +61,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/WQUA9P3AMF3Z",
-        file: "/certificates/Coursera  WQUA9P3AMF3Z.pdf",
+        file: "/certificates/Coursera WQUA9P3AMF3Z.pdf",
         program: false,
     },
     {
@@ -71,7 +70,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/BDFCUJNLNI0G",
-        file: "/certificates/Coursera  BDFCUJNLNI0G.pdf",
+        file: "/certificates/Coursera BDFCUJNLNI0G.pdf",
         program: false,
     },
     {
@@ -80,7 +79,7 @@ export const certificates = [
         date: "Sep 8, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/3H4RDE3W38F9",
-        file: "/certificates/Coursera  3H4RDE3W38F9.pdf",
+        file: "/certificates/Coursera 3H4RDE3W38F9.pdf",
         program: false,
     },
     {
@@ -89,7 +88,7 @@ export const certificates = [
         date: "Sep 9, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/P14QD0SLXCUP",
-        file: "/certificates/Coursera  P14QD0SLXCUP.pdf",
+        file: "/certificates/Coursera P14QD0SLXCUP.pdf",
         program: false,
     },
     {
@@ -98,7 +97,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/NEBI8SAKOQXP",
-        file: "/certificates/Coursera  NEBI8SAKOQXP.pdf",
+        file: "/certificates/Coursera NEBI8SAKOQXP.pdf",
         program: false,
     },
     {
@@ -107,7 +106,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/WCV4DABHGQNJ",
-        file: "/certificates/Coursera  WCV4DABHGQNJ.pdf",
+        file: "/certificates/Coursera WCV4DABHGQNJ.pdf",
         program: false,
     },
     {
@@ -116,7 +115,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/DIC4TYQBBSDK",
-        file: "/certificates/Coursera  DIC4TYQBBSDK.pdf",
+        file: "/certificates/Coursera DIC4TYQBBSDK.pdf",
         program: false,
     },
     {
@@ -125,7 +124,7 @@ export const certificates = [
         date: "Sep 12, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/7U6RYTEQR1DE",
-        file: "/certificates/Coursera  7U6RYTEQR1DE.pdf",
+        file: "/certificates/Coursera 7U6RYTEQR1DE.pdf",
         program: false,
     },
     {
@@ -134,7 +133,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/2IVB968ZC5YX",
-        file: "/certificates/Coursera  2IVB968ZC5YX.pdf",
+        file: "/certificates/Coursera 2IVB968ZC5YX.pdf",
         program: false,
     },
     {
@@ -143,7 +142,7 @@ export const certificates = [
         date: "Sep 12, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/1HP1WUXDH18G",
-        file: "/certificates/Coursera  1HP1WUXDH18G.pdf",
+        file: "/certificates/Coursera 1HP1WUXDH18G.pdf",
         program: false,
     },
     {
@@ -152,7 +151,7 @@ export const certificates = [
         date: "Sep 9, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/5X726XINSMXS",
-        file: "/certificates/Coursera  5X726XINSMXS.pdf",
+        file: "/certificates/Coursera 5X726XINSMXS.pdf",
         program: false,
     },
     {
@@ -161,7 +160,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/26Z59BM6Z5F3",
-        file: "/certificates/Coursera  26Z59BM6Z5F3.pdf",
+        file: "/certificates/Coursera 26Z59BM6Z5F3.pdf",
         program: false,
     },
     {
@@ -170,7 +169,7 @@ export const certificates = [
         date: "Sep 12, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/ZQYZQSIO6BG0",
-        file: "/certificates/Coursera  ZQYZQSIO6BG0.pdf",
+        file: "/certificates/Coursera ZQYZQSIO6BG0.pdf",
         program: false,
     },
     {
@@ -179,7 +178,7 @@ export const certificates = [
         date: "Sep 12, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/7JPI1MD51EGZ",
-        file: "/certificates/Coursera  7JPI1MD51EGZ.pdf",
+        file: "/certificates/Coursera 7JPI1MD51EGZ.pdf",
         program: false,
     },
     {
@@ -188,7 +187,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/OXR0WLICFYQG",
-        file: "/certificates/Coursera  OXR0WLICFYQG.pdf",
+        file: "/certificates/Coursera OXR0WLICFYQG.pdf",
         program: false,
     },
     {
@@ -197,7 +196,7 @@ export const certificates = [
         date: "Sep 8, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/WBDZOQB10RZ9",
-        file: "/certificates/Coursera  WBDZOQB10RZ9.pdf",
+        file: "/certificates/Coursera WBDZOQB10RZ9.pdf",
         program: false,
     },
     {
@@ -206,7 +205,7 @@ export const certificates = [
         date: "Sep 12, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/B6CRMEWUZEVW",
-        file: "/certificates/Coursera  B6CRMEWUZEVW.pdf",
+        file: "/certificates/Coursera B6CRMEWUZEVW.pdf",
         program: false,
     },
     {
@@ -215,7 +214,7 @@ export const certificates = [
         date: "Sep 9, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/7V1NSEQNMIVU",
-        file: "/certificates/Coursera  7V1NSEQNMIVU.pdf",
+        file: "/certificates/Coursera 7V1NSEQNMIVU.pdf",
         program: false,
     },
     {
@@ -224,7 +223,7 @@ export const certificates = [
         date: "Sep 8, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/Z13QTYN476T7",
-        file: "/certificates/Coursera  Z13QTYN476T7.pdf",
+        file: "/certificates/Coursera Z13QTYN476T7.pdf",
         program: false,
     },
     {
@@ -233,7 +232,7 @@ export const certificates = [
         date: "Sep 8, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/7Q091B4LD26M",
-        file: "/certificates/Coursera  7Q091B4LD26M.pdf",
+        file: "/certificates/Coursera 7Q091B4LD26M.pdf",
         program: false,
     },
     {
@@ -242,7 +241,7 @@ export const certificates = [
         date: "Sep 9, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/7UEF18GOUDB0",
-        file: "/certificates/Coursera  7UEF18GOUDB0.pdf",
+        file: "/certificates/Coursera 7UEF18GOUDB0.pdf",
         program: false,
     },
     {
@@ -251,7 +250,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/HIGVTUECX0YG",
-        file: "/certificates/Coursera  HIGVTUECX0YG.pdf",
+        file: "/certificates/Coursera HIGVTUECX0YG.pdf",
         program: false,
     },
     {
@@ -260,7 +259,7 @@ export const certificates = [
         date: "Jul 19, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/72K8K9B7HF69",
-        file: "/certificates/Coursera  72K8K9B7HF69.pdf",
+        file: "/certificates/Coursera 72K8K9B7HF69.pdf",
         program: false,
     },
     {
@@ -269,7 +268,7 @@ export const certificates = [
         date: "Sep 10, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/05MMU1T323QS",
-        file: "/certificates/Coursera  05MMU1T323QS.pdf",
+        file: "/certificates/Coursera 05MMU1T323QS.pdf",
         program: false,
     },
     {
@@ -278,7 +277,7 @@ export const certificates = [
         date: "Jul 21, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/G2E2CWUT2ND7",
-        file: "/certificates/Coursera  G2E2CWUT2ND7.pdf",
+        file: "/certificates/Coursera G2E2CWUT2ND7.pdf",
         program: false,
     },
     {
@@ -287,7 +286,7 @@ export const certificates = [
         date: "Jul 19, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/2A6OZX3JA4WM",
-        file: "/certificates/Coursera  2A6OZX3JA4WM.pdf",
+        file: "/certificates/Coursera 2A6OZX3JA4WM.pdf",
         program: false,
     },
     {
@@ -296,7 +295,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/3R54IRJ03ND6",
-        file: "/certificates/Coursera  3R54IRJ03ND6.pdf",
+        file: "/certificates/Coursera 3R54IRJ03ND6.pdf",
         program: false,
     },
     {
@@ -305,7 +304,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/CV7OIJ437AXB",
-        file: "/certificates/Coursera  CV7OIJ437AXB.pdf",
+        file: "/certificates/Coursera CV7OIJ437AXB.pdf",
         program: false,
     },
     {
@@ -314,7 +313,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/N3WF9TFNWELE",
-        file: "/certificates/Coursera  N3WF9TFNWELE.pdf",
+        file: "/certificates/Coursera N3WF9TFNWELE.pdf",
         program: false,
     },
     {
@@ -323,7 +322,7 @@ export const certificates = [
         date: "Sep 9, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/84947EVHAHY4",
-        file: "/certificates/Coursera  84947EVHAHY4.pdf",
+        file: "/certificates/Coursera 84947EVHAHY4.pdf",
         program: false,
     },
     {
@@ -332,7 +331,7 @@ export const certificates = [
         date: "Jul 30, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/SYE4LA54PNJ1",
-        file: "/certificates/Coursera  SYE4LA54PNJ1.pdf",
+        file: "/certificates/Coursera SYE4LA54PNJ1.pdf",
         program: false,
     },
     {
@@ -341,7 +340,7 @@ export const certificates = [
         date: "Sep 8, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/7OJC96CR7IW0",
-        file: "/certificates/Coursera  7OJC96CR7IW0.pdf",
+        file: "/certificates/Coursera 7OJC96CR7IW0.pdf",
         program: false,
     },
     {
@@ -350,7 +349,7 @@ export const certificates = [
         date: "Sep 6, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/D6MKRGRBIPVV",
-        file: "/certificates/Coursera  D6MKRGRBIPVV.pdf",
+        file: "/certificates/Coursera D6MKRGRBIPVV.pdf",
         program: false,
     },
     {
@@ -359,7 +358,7 @@ export const certificates = [
         date: "Sep 6, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/B8REB64RAVNF",
-        file: "/certificates/Coursera  B8REB64RAVNF.pdf",
+        file: "/certificates/Coursera B8REB64RAVNF.pdf",
         program: false,
     },
     {
@@ -368,7 +367,7 @@ export const certificates = [
         date: "Jul 21, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/41JR0NUMJ5AG",
-        file: "/certificates/Coursera  41JR0NUMJ5AG.pdf",
+        file: "/certificates/Coursera 41JR0NUMJ5AG.pdf",
         program: false,
     },
     {
@@ -377,7 +376,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/CXM9S4HUUMLT",
-        file: "/certificates/Coursera  CXM9S4HUUMLT.pdf",
+        file: "/certificates/Coursera CXM9S4HUUMLT.pdf",
         program: false,
     },
     {
@@ -386,7 +385,7 @@ export const certificates = [
         date: "Jul 19, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/XCL9CO32BAA0",
-        file: "/certificates/Coursera  XCL9CO32BAA0.pdf",
+        file: "/certificates/Coursera XCL9CO32BAA0.pdf",
         program: false,
     },
     {
@@ -395,7 +394,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/Y5NC626CTH7W",
-        file: "/certificates/Coursera  Y5NC626CTH7W.pdf",
+        file: "/certificates/Coursera Y5NC626CTH7W.pdf",
         program: false,
     },
     {
@@ -404,7 +403,7 @@ export const certificates = [
         date: "Jul 13, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/8DZ3SK8BI7PB",
-        file: "/certificates/Coursera  8DZ3SK8BI7PB.pdf",
+        file: "/certificates/Coursera 8DZ3SK8BI7PB.pdf",
         program: false,
     },
     {
@@ -413,7 +412,7 @@ export const certificates = [
         date: "Sep 11, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/6A9V66NVFNHP",
-        file: "/certificates/Coursera  6A9V66NVFNHP.pdf",
+        file: "/certificates/Coursera 6A9V66NVFNHP.pdf",
         program: false,
     },
     {
@@ -422,7 +421,7 @@ export const certificates = [
         date: "Sep 10, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/HBHSJ9XYWIDY",
-        file: "/certificates/Coursera  HBHSJ9XYWIDY.pdf",
+        file: "/certificates/Coursera HBHSJ9XYWIDY.pdf",
         program: false,
     },
     {
@@ -431,7 +430,7 @@ export const certificates = [
         date: "Sep 5, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/25ITH5347D8C",
-        file: "/certificates/Coursera  25ITH5347D8C.pdf",
+        file: "/certificates/Coursera 25ITH5347D8C.pdf",
         program: false,
     },
     {
@@ -440,7 +439,7 @@ export const certificates = [
         date: "Jan 28, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/PG4VKE2DXMVD",
-        file: "/certificates/Coursera  PG4VKE2DXMVD.pdf",
+        file: "/certificates/Coursera PG4VKE2DXMVD.pdf",
         program: false,
     },
     {
@@ -449,7 +448,7 @@ export const certificates = [
         date: "Sep 12, 2026",
         courses: 1,
         verifyUrl: "https://coursera.org/verify/6563I9CCEVTE",
-        file: "/certificates/Coursera  6563I9CCEVTE.pdf",
+        file: "/certificates/Coursera 6563I9CCEVTE.pdf",
         program: false,
     },
 ];

@@ -1,112 +1,39 @@
-import React from "react";
-import {
-    VerticalTimeline,
-    VerticalTimelineElement,
-} from "react-vertical-timeline-component";
 import { motion } from "framer-motion";
-import "react-vertical-timeline-component/style.min.css";
 import { styles } from "../../styles";
 import { SectionWrapper } from "../../hoc";
 import { textVariant } from "../../utils/motion";
 import { FaLaptopCode, FaPencilRuler } from "react-icons/fa";
+import { experiences } from "../../data/experienceData";
 
-const experiences = [
-    {
-        title: "UI/UX Designer",
-        company_name: "Samasta Groups Pvt. Ltd",
-        icon: <FaPencilRuler size={24} />,
-        date: "May 2026 – Present",
-        points: [
-            "Design and maintain UI/UX workflows, wireframes, and high-fidelity prototypes for company products using Figma.",
-            "Collaborate with other teams to deliver responsive, user-friendly UI design.",
-        ],
-    },
-    {
-        title: "UI/UX Designer",
-        company_name: "Frontbase INC, Kathmandu",
-        icon: <FaLaptopCode size={24} />,
-        date: "November 2025 – February 2026",
-        points: [
-            "Designed user-centered interfaces and interactive prototypes for web and mobile applications using Figma.",
-            "Applied React JS knowledge to support front-end development and smooth design-to-code handoff.",
-        ],
-    },
-];
+const ExperienceCard = ({ experience, index }) => {
+    const Icon = experience.id === "dry-ice-solutions" ? FaLaptopCode : FaPencilRuler;
 
-const ExperienceCard = ({ experience }) => {
     return (
-        <VerticalTimelineElement
-            contentStyle={{
-                background: "var(--tertiary)",
-                color: "var(--white-100)",
-                boxShadow: "none",
-                border: "1px solid var(--black-100)",
-                borderRadius: "12px",
-            }}
-            contentArrowStyle={{
-                borderRight: "7px solid var(--black-100)",
-            }}
-            date={experience.date}
-            iconStyle={{
-                background: "var(--white-100)",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-            }}
-            icon={
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        width: "100%",
-                        height: "100%",
-                        color: "var(--primary)",
-                    }}
-                >
-                    {experience.icon}
+        <li className="relative md:grid md:grid-cols-2 md:gap-14">
+            <span aria-hidden="true" className="absolute left-[7px] top-7 z-10 flex h-5 w-5 items-center justify-center rounded-full border-4 border-primary bg-[var(--accent)] text-primary md:left-1/2 md:-translate-x-1/2">
+                <Icon aria-hidden="true" size={11} />
+            </span>
+            <article
+                className={`ml-10 rounded-xl border border-black-100 bg-tertiary/90 p-6 sm:p-8 hover:border-[var(--accent)] transition-colors md:ml-0 ${
+                    index % 2 === 0 ? "md:col-start-1" : "md:col-start-2"
+                }`}
+            >
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                        <h3 className="text-xl font-bold text-white-100">{experience.title}</h3>
+                        <p className="mt-1 text-sm font-semibold text-secondary">
+                            {experience.company} · {experience.location}
+                        </p>
+                    </div>
+                    <time className="shrink-0 text-sm font-medium text-secondary">{experience.date}</time>
                 </div>
-            }
-        >
-            <div>
-                <h3
-                    style={{
-                        color: "var(--white-100)",
-                        fontSize: "20px",
-                        fontWeight: 700,
-                        marginBottom: "4px",
-                    }}
-                >
-                    {experience.title}
-                </h3>
-                <p
-                    style={{
-                        color: "var(--secondary)",
-                        fontSize: "15px",
-                        fontWeight: 600,
-                        margin: 0,
-                    }}
-                >
-                    {experience.company_name}
-                </p>
-            </div>
-
-            <ul className="mt-5 list-disc ml-5 space-y-2">
-                {experience.points.map((point, index) => (
-                    <li
-                        key={`experience-point-${index}`}
-                        style={{
-                            color: "var(--secondary)",
-                            fontSize: "14px",
-                            paddingLeft: "4px",
-                            lineHeight: 1.7,
-                        }}
-                    >
-                        {point}
-                    </li>
-                ))}
-            </ul>
-        </VerticalTimelineElement>
+                <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-secondary">
+                    {experience.points.map((point) => (
+                        <li key={point}>{point}</li>
+                    ))}
+                </ul>
+            </article>
+        </li>
     );
 };
 
@@ -118,13 +45,15 @@ const Experience = () => {
                 <h2 className={styles.sectionHeadText}>Work experience</h2>
             </motion.div>
 
-            <div className="mt-20 flex flex-col">
-                <VerticalTimeline lineColor="var(--black-100)">
+            <ol className="relative mt-12 space-y-8 before:absolute before:bottom-0 before:left-[16px] before:top-0 before:w-px before:bg-[var(--black-100)] md:before:left-1/2">
                     {experiences.map((experience, index) => (
-                        <ExperienceCard key={index} experience={experience} />
+                        <ExperienceCard
+                            key={experience.id}
+                            experience={experience}
+                            index={index}
+                        />
                     ))}
-                </VerticalTimeline>
-            </div>
+            </ol>
         </>
     );
 };

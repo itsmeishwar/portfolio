@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { styles } from '../../styles';
 import SocialLinks from '../ui/SocialLinks';
-import { FaArrowRight, FaDownload, FaArrowDown } from 'react-icons/fa';
+import { FaArrowRight, FaArrowDown } from 'react-icons/fa';
 
 const container = {
     hidden: {},
@@ -54,7 +54,7 @@ const Hero = () => {
                         <span className="block overflow-hidden">
                             <motion.span
                                 variants={item}
-                                className="inline-block text-secondary"
+                                className="inline-block text-[var(--accent)]"
                             >
                                 Awasthi
                             </motion.span>
@@ -74,25 +74,18 @@ const Hero = () => {
                     >
                         <a
                             href="#projects"
-                            className="group px-8 py-3.5 bg-white-100 text-primary font-bold rounded-lg transition-all hover:opacity-80 flex items-center justify-center gap-2"
+                            className="group px-8 py-3.5 bg-[var(--accent)] text-white font-bold rounded-lg transition-colors hover:bg-[var(--accent-blue)] flex items-center justify-center gap-2"
                         >
                             <span>Projects</span>
                             <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                         </a>
                         <a
                             href="#contact"
-                            className="px-8 py-3.5 border border-white-100 text-white-100 font-bold rounded-lg transition-colors hover:bg-white-100 hover:text-primary text-center"
+                            className="px-8 py-3.5 border border-[var(--accent-blue)] text-[var(--accent-blue)] font-bold rounded-lg transition-colors hover:bg-[var(--accent-blue)] hover:text-white text-center"
                         >
                             Contact
                         </a>
-                        <a
-                            href="/resource/Ishwar_Awasthi_CV.pdf"
-                            download="Ishwar_Awasthi_CV.pdf"
-                            className="group px-8 py-3.5 border border-black-100 text-secondary font-bold rounded-lg transition-colors hover:border-white-100 hover:text-white-100 flex items-center justify-center gap-2"
-                        >
-                            <FaDownload size={13} className="group-hover:translate-y-0.5 transition-transform" />
-                            <span>CV</span>
-                        </a>
+
                     </motion.div>
 
                     <motion.div

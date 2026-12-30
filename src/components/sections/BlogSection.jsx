@@ -20,7 +20,7 @@ const BlogSection = () => {
                     {displayedPosts.map((post) => (
                         <div
                             key={post.id}
-                            className="bg-tertiary/75 backdrop-blur-sm rounded-xl p-6 border border-black-100 hover:border-white-100 transition-all duration-300 hover:-translate-y-1 flex flex-col h-full group"
+                            className="bg-tertiary/90 rounded-xl p-6 border border-black-100 hover:border-[var(--accent-coral)] transition-all duration-300 hover:-translate-y-1 flex flex-col h-full group"
                         >
                             <span className="text-secondary text-sm">{post.category}</span>
 
@@ -36,7 +36,7 @@ const BlogSection = () => {
                                 <span className="text-secondary text-sm">{post.readTime}</span>
                                 <Link
                                     to={`/blog/${post.id}`}
-                                    className="text-white-100 hover:text-secondary transition-colors flex items-center gap-2 font-medium"
+                                    className="text-[var(--accent-blue)] hover:text-[var(--accent)] transition-colors flex items-center gap-2 font-medium"
                                 >
                                     Read
                                     <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,7 +51,7 @@ const BlogSection = () => {
                 <div className="mt-12">
                     <Link
                         to="/blog"
-                        className="inline-flex items-center gap-2 border border-white-100 text-white-100 hover:bg-white-100 hover:text-primary px-8 py-3 rounded-lg font-medium transition-colors"
+                        className="inline-flex items-center gap-2 border border-[var(--accent-coral)] text-[var(--accent-coral)] hover:bg-[var(--accent-coral)] hover:text-white px-8 py-3 rounded-lg font-medium transition-colors"
                     >
                         All posts
                     </Link>

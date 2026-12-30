@@ -8,7 +8,7 @@ import Background from '../components/ui/Background';
 
 const BlogPostPage = () => {
     const { id } = useParams();
-    const post = blogPosts.find(p => p.id === parseInt(id));
+    const post = blogPosts.find((item) => String(item.id) === id);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -41,10 +41,20 @@ const BlogPostPage = () => {
                         {post.title}
                     </h1>
 
-                    <div
-                        className="rounded-xl border border-black-100 bg-primary/70 backdrop-blur-md p-6 sm:p-8 text-secondary text-[17px] leading-relaxed space-y-6 [&_h3]:text-white-100 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-8 [&_h3]:mb-2 [&_p]:leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: post.content }}
-                    />
+                    <div className="rounded-xl border border-black-100 bg-tertiary/90 p-6 sm:p-8 text-secondary text-[17px] leading-relaxed space-y-6">
+                        {post.content.map((block, index) => (
+                            block.type === "heading" ? (
+                                <h2
+                                    key={`${block.type}-${index}`}
+                                    className="text-white-100 text-xl font-bold mt-8 mb-2"
+                                >
+                                    {block.text}
+                                </h2>
+                            ) : (
+                                <p key={`${block.type}-${index}`}>{block.text}</p>
+                            )
+                        ))}
+                    </div>
                 </motion.article>
 
                 <div className="mt-16 pt-8 border-t border-black-100">

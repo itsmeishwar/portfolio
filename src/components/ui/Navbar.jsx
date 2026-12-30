@@ -56,7 +56,7 @@ const Navbar = ({ onOpenResume }) => {
     return (
         <nav
             className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-40 transition-all duration-300 ${scrolled
-                    ? "bg-primary/90 backdrop-blur-xl border-b border-black-100 shadow-[0_1px_0_0_rgba(0,0,0,0.04)]"
+                    ? "bg-primary/95 backdrop-blur-xl border-b border-black-100 shadow-[0_1px_0_0_rgba(15,139,120,0.12)]"
                     : "bg-transparent"
                 }`}
         >
@@ -69,9 +69,6 @@ const Navbar = ({ onOpenResume }) => {
                         window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                 >
-                    <div className="w-9 h-9 rounded-lg border border-white-100 flex items-center justify-center text-white-100 font-black text-lg">
-                        IA
-                    </div>
                     <p className="text-white-100 text-[17px] font-bold">
                         Ishwar Awasthi
                     </p>
@@ -103,7 +100,7 @@ const Navbar = ({ onOpenResume }) => {
                                     )}
 
                                     {isCurrent && (
-                                        <span className="absolute bottom-0 left-0 w-full h-[2px] bg-white-100 rounded-full" />
+                                        <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[var(--accent)] rounded-full" />
                                     )}
                                 </li>
                             );
@@ -113,7 +110,7 @@ const Navbar = ({ onOpenResume }) => {
                     <div className="flex gap-2.5 items-center pl-2 border-l border-black-100">
                         <button
                             onClick={onOpenResume}
-                            className="flex items-center gap-1.5 border border-black-100 hover:border-white-100 text-white-100 px-3.5 py-1.5 rounded-lg font-semibold transition-colors text-[13px] cursor-pointer"
+                            className="flex items-center gap-1.5 border border-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white text-[var(--accent-blue)] px-3.5 py-1.5 rounded-lg font-semibold transition-colors text-[13px] cursor-pointer"
                         >
                             <FaFileAlt size={12} />
                             <span>CV</span>
@@ -121,7 +118,7 @@ const Navbar = ({ onOpenResume }) => {
 
                         <button
                             onClick={handleHireMe}
-                            className="bg-white-100 text-primary px-4 py-1.5 rounded-lg font-semibold hover:opacity-80 transition-opacity text-[13px] cursor-pointer"
+                            className="bg-[var(--accent)] text-white px-4 py-1.5 rounded-lg font-semibold hover:bg-[var(--accent-blue)] transition-colors text-[13px] cursor-pointer"
                         >
                             Hire Me
                         </button>
@@ -130,16 +127,20 @@ const Navbar = ({ onOpenResume }) => {
 
                 {/* Mobile Navigation */}
                 <div className="lg:hidden flex items-center gap-2">
-                    <div
-                        className="text-white-100 text-xl cursor-pointer p-1"
+                    <button
+                        type="button"
+                        className="text-[var(--accent)] text-xl cursor-pointer p-1"
                         onClick={() => setToggle(!toggle)}
                         aria-label="Toggle menu"
+                        aria-expanded={toggle}
+                        aria-controls="mobile-navigation"
                     >
                         {toggle ? <FaTimes /> : <FaBars />}
-                    </div>
+                    </button>
 
                     {/* Mobile Drawer Menu */}
                     <div
+                        id="mobile-navigation"
                         className={`${!toggle ? "hidden" : "flex"
                             } p-6 bg-primary absolute top-16 right-0 mx-4 my-2 min-w-[220px] z-50 rounded-xl border border-black-100 flex-col gap-4`}
                     >
@@ -184,7 +185,7 @@ const Navbar = ({ onOpenResume }) => {
                                 setToggle(false);
                                 handleHireMe();
                             }}
-                            className="w-full py-2 px-3 text-center rounded-lg bg-white-100 text-primary text-sm font-bold"
+                            className="w-full py-2 px-3 text-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold hover:bg-[var(--accent-blue)] transition-colors"
                         >
                             Hire Me
                         </button>

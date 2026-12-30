@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { styles } from "../../styles";
 import { SectionWrapper } from "../../hoc";
@@ -9,15 +10,13 @@ import {
 } from "react-icons/fa";
 import { certificates, featuredCertificates } from "../../data/certificatesData";
 
-/* The three physical certificates (images) shown at the end of the list */
+const getVerifyUrl = (cert) => {
+    const code = cert.verifyUrl?.split("/").pop();
+    return code ? `https://www.coursera.org/verify/${code}` : cert.verifyUrl;
+};
+
+/* Physical certificates verified to name Ishwar Awasthi */
 const imageCertificates = [
-    {
-        title: "AWS Cloud Fundamentals & Workshop",
-        provider: "Amazon Web Services",
-        date: "2025 – 2026",
-        image: "/certificates/aws_certificate.jpg",
-        orientation: "landscape",
-    },
     {
         title: "Git & GitHub Workshop",
         provider: "BCA Club of Etech Spark (BCES) & ACEM",
@@ -38,7 +37,7 @@ const imageCertificates = [
 const FeaturedCard = ({ cert, index }) => (
     <motion.div
         variants={fadeIn("up", "spring", index * 0.12, 0.6)}
-        className="group relative w-full bg-tertiary/80 backdrop-blur-sm p-6 rounded-xl border border-black-100 hover:border-white-100 transition-all duration-300 flex flex-col"
+            className="group relative w-full bg-tertiary/90 p-6 rounded-xl border border-black-100 hover:border-[var(--accent)] transition-all duration-300 flex flex-col"
     >
         <div className="flex items-center justify-between mb-5">
             <span className="text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border border-black-100 text-secondary">
@@ -60,16 +59,16 @@ const FeaturedCard = ({ cert, index }) => (
                 href={cert.file}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white-100 text-primary text-[12px] font-bold hover:opacity-80 transition-opacity"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[var(--accent)] text-white text-[12px] font-bold hover:bg-[var(--accent-blue)] transition-colors"
             >
                 <FaFileAlt size={12} />
                 View PDF
             </a>
             <a
-                href={cert.verifyUrl}
+                href={getVerifyUrl(cert)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-white-100 text-white-100 text-[12px] font-semibold hover:bg-white-100 hover:text-primary transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[var(--accent-blue)] text-[var(--accent-blue)] text-[12px] font-semibold hover:bg-[var(--accent-blue)] hover:text-white transition-colors"
             >
                 <FaExternalLinkAlt size={11} />
                 Verify
@@ -91,7 +90,7 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
         filter === "all" ? true : filter === "program" ? c.program : !c.program
     );
 
-    return (
+    return createPortal(
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -134,7 +133,7 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
                             onClick={() => setFilter(f.id)}
                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                                 filter === f.id
-                                    ? "bg-white-100 text-primary"
+                                    ? "bg-[var(--accent)] text-white"
                                     : "border border-black-100 text-secondary hover:text-white-100"
                             }`}
                         >
@@ -170,13 +169,13 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
                                     href={cert.file}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white-100 text-primary text-[11px] font-bold hover:opacity-80 transition-opacity"
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white text-[11px] font-bold hover:bg-[var(--accent-blue)] transition-colors"
                                 >
                                     <FaFileAlt size={10} />
                                     PDF
                                 </a>
                                 <a
-                                    href={cert.verifyUrl}
+                                    href={getVerifyUrl(cert)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-black-100 text-white-100 text-[11px] font-semibold hover:border-white-100 transition-colors"
@@ -194,7 +193,7 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
                             <p className="text-xs font-bold uppercase tracking-wider text-secondary mb-3">
                                 Training certificates
                             </p>
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {imageCertificates.map((cert) => (
                                     <button
                                         key={cert.image}
@@ -214,7 +213,8 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
                     )}
                 </div>
             </motion.div>
-        </motion.div>
+        </motion.div>,
+        document.body
     );
 };
 
@@ -259,7 +259,7 @@ const Certificates = () => {
             >
                 <button
                     onClick={() => setShowAll(true)}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white-100 text-white-100 font-semibold text-sm hover:bg-white-100 hover:text-primary transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[var(--accent)] text-[var(--accent)] font-semibold text-sm hover:bg-[var(--accent)] hover:text-white transition-colors cursor-pointer"
                 >
                     View all {certificates.length + imageCertificates.length} certificates
                     <FaChevronRight size={12} />
@@ -283,7 +283,7 @@ const Certificates = () => {
             </AnimatePresence>
 
             {/* Image lightbox */}
-            {selectedImg && (
+            {selectedImg && createPortal((
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 cursor-zoom-out"
                     onClick={() => setSelectedImg(null)}
@@ -319,7 +319,7 @@ const Certificates = () => {
                         </p>
                     </div>
                 </div>
-            )}
+            ), document.body)}
         </>
     );
 };

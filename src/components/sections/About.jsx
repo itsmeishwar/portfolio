@@ -18,10 +18,10 @@ const ServiceCard = ({ index, title, icon: Icon }) => (
         variants={fadeIn("up", "spring", index * 0.1, 0.6)}
         whileHover={{ y: -6 }}
         transition={{ duration: 0.25 }}
-        className="xs:w-[240px] w-full border border-black-100 rounded-xl p-8 flex flex-col items-center gap-4 bg-tertiary/70 backdrop-blur-sm hover:border-white-100 transition-colors"
+        className="xs:w-[240px] w-full border border-black-100 rounded-xl p-8 flex flex-col items-center gap-4 bg-tertiary/90 hover:border-[var(--accent)] transition-colors"
     >
         <div className="w-16 h-16 rounded-full border border-black-100 flex items-center justify-center transition-transform duration-300 hover:scale-110">
-            <Icon className="w-7 h-7 text-white-100" />
+            <Icon className="w-7 h-7 text-[var(--accent)]" />
         </div>
         <h3 className="text-white-100 text-[17px] font-bold text-center">
             {title}

@@ -40,10 +40,10 @@ const Skills = () => {
                     <motion.div
                         key={group.label}
                         variants={fadeIn("up", "spring", index * 0.1, 0.6)}
-                        className="border border-black-100 rounded-xl p-6 bg-tertiary/60 backdrop-blur-sm hover:border-white-100 transition-colors"
+                        className="border border-black-100 rounded-xl p-6 bg-tertiary/90 hover:border-[var(--accent-blue)] transition-colors"
                     >
                         <div className="flex items-center gap-2 mb-4">
-                            <span className="w-1.5 h-1.5 rounded-full bg-white-100" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-coral)]" />
                             <h3 className="text-white-100 text-sm font-bold uppercase tracking-wider">
                                 {group.label}
                             </h3>
@@ -52,7 +52,7 @@ const Skills = () => {
                             {group.items.map((skill) => (
                                 <li
                                     key={skill}
-                                    className="text-secondary text-xs sm:text-[13px] px-2.5 py-1 rounded-md border border-black-100 hover:border-white-100 hover:text-white-100 transition-colors"
+                                    className="text-secondary text-xs sm:text-[13px] px-2.5 py-1 rounded-md border border-black-100 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
                                 >
                                     {skill}
                                 </li>

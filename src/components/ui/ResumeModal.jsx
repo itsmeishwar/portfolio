@@ -1,23 +1,34 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaTimes, FaPrint, FaEnvelope, FaPhone, FaMapMarkerAlt, FaDownload } from "react-icons/fa";
+import { experiences } from "../../data/experienceData";
 
 const ResumeModal = ({ isOpen, onClose }) => {
-    if (!isOpen) return null;
-
     return (
         <AnimatePresence>
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto">
+            {isOpen && (
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="resume-print-root fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto"
+                onClick={onClose}
+            >
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.2 }}
-                    className="relative w-full max-w-4xl bg-primary text-white-100 rounded-xl border border-black-100 my-8 overflow-hidden"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="resume-modal-title"
+                    onClick={(event) => event.stopPropagation()}
+                    className="resume-print-content relative w-full max-w-4xl bg-primary text-white-100 rounded-xl border border-black-100 my-8 overflow-hidden"
                 >
                     {/* Header Bar */}
-                    <div className="flex items-center justify-between px-6 py-4 border-b border-black-100">
-                        <h2 className="text-lg font-bold text-white-100">
+                    <div className="resume-print-hide flex items-center justify-between px-6 py-4 border-b border-black-100">
+                        <h2 id="resume-modal-title" className="text-lg font-bold text-white-100">
                             CV — Ishwar Awasthi
                         </h2>
                         <div className="flex items-center gap-3">
@@ -119,29 +130,22 @@ const ResumeModal = ({ isOpen, onClose }) => {
                                 Experience
                             </h3>
                             <div className="space-y-4">
-                                <div className="border-l-2 border-white-100 pl-4 space-y-1">
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                                        <h4 className="font-bold text-white-100 text-sm">UI/UX Designer</h4>
-                                        <span className="text-xs text-secondary font-semibold">May 2026 – Present</span>
+                                {experiences.map((experience) => (
+                                    <div key={experience.id} className="border-l-2 border-black-100 pl-4 space-y-1">
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between">
+                                            <h4 className="font-bold text-white-100 text-sm">{experience.title}</h4>
+                                            <span className="text-xs text-secondary font-semibold">{experience.date}</span>
+                                        </div>
+                                        <p className="text-xs font-semibold text-secondary">
+                                            {experience.company}, {experience.location}
+                                        </p>
+                                        <ul className="list-disc ml-4 text-xs text-secondary leading-relaxed space-y-1">
+                                            {experience.points.map((point) => (
+                                                <li key={point}>{point}</li>
+                                            ))}
+                                        </ul>
                                     </div>
-                                    <p className="text-xs font-semibold text-secondary">Samasta Groups Pvt. Ltd</p>
-                                    <p className="text-xs text-secondary leading-relaxed">
-                                        Design and maintain UI/UX workflows, wireframes and high-fidelity prototypes in Figma.<br />
-                                        Collaborate with development teams to deliver responsive interfaces.
-                                    </p>
-                                </div>
-
-                                <div className="border-l-2 border-black-100 pl-4 space-y-1">
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                                        <h4 className="font-bold text-white-100 text-sm">UI/UX Designer</h4>
-                                        <span className="text-xs text-secondary font-semibold">Nov 2025 – Feb 2026</span>
-                                    </div>
-                                    <p className="text-xs font-semibold text-secondary">Frontbase INC, Kathmandu</p>
-                                    <p className="text-xs text-secondary leading-relaxed">
-                                        Designed user-centered interfaces and prototypes for web and mobile apps.<br />
-                                        Supported front-end development with React.js.
-                                    </p>
-                                </div>
+                                ))}
                             </div>
                         </div>
 
@@ -176,14 +180,14 @@ const ResumeModal = ({ isOpen, onClose }) => {
                                 Certifications
                             </h3>
                             <ul className="text-xs text-secondary space-y-1.5 list-disc ml-4">
-                                <li><strong className="text-white-100">AWS Cloud Fundamentals Workshop</strong> — Amazon Web Services</li>
                                 <li><strong className="text-white-100">Git &amp; GitHub Workshop</strong> — BCES &amp; ACEM</li>
                                 <li><strong className="text-white-100">Diploma in Office Management</strong> — Kirtipur Valley Institute</li>
                             </ul>
                         </div>
                     </div>
                 </motion.div>
-            </div>
+            </motion.div>
+            )}
         </AnimatePresence>
     );
 };

@@ -37,7 +37,7 @@ const BlogPage = () => {
                             transition={{ duration: 0.4, delay: index * 0.08 }}
                             whileHover={{ y: -4 }}
                             key={post.id}
-                            className="bg-tertiary/80 backdrop-blur-sm rounded-xl p-6 border border-black-100 hover:border-white-100 transition-colors flex flex-col h-full group"
+                            className="bg-tertiary/90 rounded-xl p-6 border border-black-100 hover:border-[var(--accent-blue)] transition-colors flex flex-col h-full group"
                         >
                             <span className="text-secondary text-sm">{post.category}</span>
 
@@ -53,7 +53,7 @@ const BlogPage = () => {
                                 <span className="text-secondary text-sm">{post.readTime}</span>
                                 <Link
                                     to={`/blog/${post.id}`}
-                                    className="text-white-100 hover:text-secondary transition-colors flex items-center gap-2"
+                                    className="text-[var(--accent-blue)] hover:text-[var(--accent)] transition-colors flex items-center gap-2"
                                 >
                                     Read
                                     <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
