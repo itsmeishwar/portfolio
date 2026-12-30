@@ -1,44 +1,24 @@
 @import "tailwindcss";
 
-/* this is the main CSS file for the application. It defines global styles, CSS variables for theming, and custom animations. The file uses Tailwind CSS for utility classes and also includes custom styles for gradients, text gradients, and profile image animations. The CSS variables are defined for both light and dark modes, allowing for easy theming throughout the application. */
+/* Monochrome theme: only black, white and neutral greys. */
 :root {
-  /* Light Mode Defaults */
   --primary: #ffffff;
-  --secondary: #4b5563;
-  --tertiary: #f3f4f6;
-  --black-100: #e5e7eb;
-  --black-200: #d1d5db;
-  --white-100: #1f2937;
-  --card-shadow: 0px 35px 120px -15px rgba(0, 0, 0, 0.1);
-
-  /* Experience Section – Light */
-  --exp-line: #6366f1;
-  --exp-card-bg: #ffffff;
-  --exp-card-text: #1f2937;
-  --exp-card-border: #e5e7eb;
-  --exp-heading: #111827;
-  --exp-point: #374151;
+  --secondary: #555555;
+  --tertiary: #f5f5f5;
+  --black-100: #e5e5e5;
+  --black-200: #ffffff;
+  --white-100: #0a0a0a;
 
   color-scheme: light;
 }
 
 :root.dark {
-  /* Dark Mode Defaults */
-  --primary: #050816;
-  --secondary: #aaa6c3;
-  --tertiary: #151030;
-  --black-100: #100d25;
-  --black-200: #090325;
-  --white-100: #f3f3f3;
-  --card-shadow: 0px 35px 120px -15px #211e35;
-
-  /* Experience Section – Dark */
-  --exp-line: #818cf8;
-  --exp-card-bg: #1e1b4b;
-  --exp-card-text: #f3f3f3;
-  --exp-card-border: #312e81;
-  --exp-heading: #ffffff;
-  --exp-point: #d1d5db;
+  --primary: #0a0a0a;
+  --secondary: #8a8a8a;
+  --tertiary: #161616;
+  --black-100: #1f1f1f;
+  --black-200: #000000;
+  --white-100: #f5f5f5;
 
   color-scheme: dark;
 }
@@ -51,18 +31,21 @@
   --color-black-200: var(--black-200);
   --color-white-100: var(--white-100);
 
-  --shadow-card: var(--card-shadow);
-
   --breakpoint-xs: 450px;
 }
 
-/* Configure dark mode to use class strategy */
+/* dark mode uses the class strategy */
 @variant dark (:where(.dark) &);
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background-color: var(--primary);
+    color: var(--white-100);
   }
 }
 
@@ -72,70 +55,12 @@
   display: block;
 }
 
-.black-gradient {
-  background: linear-gradient(to right, #434343, #000000);
-}
-
-.violet-gradient {
-  background: linear-gradient(-90deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
-}
-
-.green-pink-gradient {
-  background: linear-gradient(90.13deg, #00cea8 1.9%, #bf61ff 97.5%);
-}
-
-.orange-text-gradient {
-  background: linear-gradient(to top, #f12711, #f5af19);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.green-text-gradient {
-  background: linear-gradient(to top, #11998e, #38ef7d);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.blue-text-gradient {
-  background: linear-gradient(to bottom, #2f80ed, #56ccf2);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.pink-text-gradient {
-  background: linear-gradient(to top, #ec008c, #fc6767);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Profile Image Animations */
-@keyframes glow-pulse {
-
-  0%,
-  100% {
-    opacity: 0.75;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-}
-
-.animate-glow-pulse {
-  animation: glow-pulse 3s ease-in-out infinite;
-}
-
 /* ── Vertical Timeline Overrides ── */
-
-/* Timeline connecting line */
 .vertical-timeline::before {
-  background: var(--exp-line) !important;
-  width: 3px !important;
+  background: var(--black-100) !important;
+  width: 2px !important;
 }
 
-/* Icon circle: centered, no extra offset */
 .vertical-timeline-element-icon {
   display: flex !important;
   justify-content: center !important;
@@ -145,8 +70,7 @@
   position: absolute !important;
 }
 
-/* Remove stray margin/padding from icon children */
-.vertical-timeline-element-icon>* {
+.vertical-timeline-element-icon > * {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
@@ -166,24 +90,21 @@
   height: 24px !important;
   max-width: 100% !important;
   max-height: 100% !important;
-  color: #ffffff !important;
+  color: var(--primary) !important;
   transform: none !important;
 }
 
-/* Content card text colour in light mode */
 .vertical-timeline-element-content p,
 .vertical-timeline-element-content li {
-  color: var(--exp-point) !important;
+  color: var(--secondary) !important;
 }
 
-/* Date text */
 .vertical-timeline-element-date {
   color: var(--secondary) !important;
   font-weight: 500 !important;
   font-size: 14px !important;
 }
 
-/* Desktop: centered line */
 @media only screen and (min-width: 1170px) {
   .vertical-timeline::before {
     left: 50% !important;
@@ -192,7 +113,6 @@
   }
 }
 
-/* Mobile: left-anchored line */
 @media only screen and (max-width: 1169px) {
   .vertical-timeline::before {
     left: 18px !important;
