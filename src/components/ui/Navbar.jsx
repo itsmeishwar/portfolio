@@ -110,7 +110,7 @@ const Navbar = ({ onOpenResume }) => {
                     <div className="flex gap-2.5 items-center pl-2 border-l border-black-100">
                         <button
                             onClick={onOpenResume}
-                            className="flex items-center gap-1.5 border border-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white text-[var(--accent-blue)] px-3.5 py-1.5 rounded-lg font-semibold transition-colors text-[13px] cursor-pointer"
+                            className="flex items-center gap-1.5 border border-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white text-[var(--accent-blue)] px-3.5 py-1.5 rounded-lg font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] text-[13px] cursor-pointer"
                         >
                             <FaFileAlt size={12} />
                             <span>CV</span>
@@ -118,7 +118,7 @@ const Navbar = ({ onOpenResume }) => {
 
                         <button
                             onClick={handleHireMe}
-                            className="bg-[var(--accent)] text-white px-4 py-1.5 rounded-lg font-semibold hover:bg-[var(--accent-blue)] transition-colors text-[13px] cursor-pointer"
+                            className="bg-[var(--accent)] text-white px-4 py-1.5 rounded-lg font-semibold hover:bg-[var(--accent-blue)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] text-[13px] cursor-pointer"
                         >
                             Hire Me
                         </button>
@@ -174,7 +174,7 @@ const Navbar = ({ onOpenResume }) => {
                                 setToggle(false);
                                 if (onOpenResume) onOpenResume();
                             }}
-                            className="w-full py-2 px-3 text-center rounded-lg border border-black-100 text-white-100 text-sm font-semibold flex items-center justify-center gap-2"
+                            className="w-full py-2 px-3 text-center rounded-lg border border-black-100 text-white-100 text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.98]"
                         >
                             <FaFileAlt size={12} />
                             <span>CV</span>
@@ -185,7 +185,7 @@ const Navbar = ({ onOpenResume }) => {
                                 setToggle(false);
                                 handleHireMe();
                             }}
-                            className="w-full py-2 px-3 text-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold hover:bg-[var(--accent-blue)] transition-colors"
+                            className="w-full py-2 px-3 text-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold hover:bg-[var(--accent-blue)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
                         >
                             Hire Me
                         </button>

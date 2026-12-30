@@ -74,14 +74,14 @@ const Hero = () => {
                     >
                         <a
                             href="#projects"
-                            className="group px-8 py-3.5 bg-[var(--accent)] text-white font-bold rounded-lg transition-colors hover:bg-[var(--accent-blue)] flex items-center justify-center gap-2"
+                            className="group px-8 py-3.5 bg-[var(--accent)] text-white font-bold rounded-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--accent-blue)] active:scale-[0.98] flex items-center justify-center gap-2"
                         >
                             <span>Projects</span>
                             <FaArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                         </a>
                         <a
                             href="#contact"
-                            className="px-8 py-3.5 border border-[var(--accent-blue)] text-[var(--accent-blue)] font-bold rounded-lg transition-colors hover:bg-[var(--accent-blue)] hover:text-white text-center"
+                            className="px-8 py-3.5 border border-[var(--accent-blue)] text-[var(--accent-blue)] font-bold rounded-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--accent-blue)] hover:text-white active:scale-[0.98] text-center"
                         >
                             Contact
                         </a>

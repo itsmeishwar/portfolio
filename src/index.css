@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Navy canvas with pink, blue, coral, and gold accents. */
+/* Navy canvas with a pink-first accent palette. */
 :root {
   --primary: #07192c;
   --secondary: #b8c5d6;
@@ -9,8 +9,8 @@
   --black-200: #192f48;
   --white-100: #f4f7fb;
   --accent: #ff4fa3;
-  --accent-blue: #67b8ff;
-  --accent-coral: #ff9870;
+  --accent-blue: #ff8dc4;
+  --accent-coral: #ff709b;
   --accent-gold: #ffc857;
 
   color-scheme: dark;
@@ -41,8 +41,8 @@
   }
 
   ::selection {
-    background: #b7e5d6;
-    color: #173c34;
+    background: var(--accent);
+    color: var(--primary);
   }
 
   :focus-visible {
