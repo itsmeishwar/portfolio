@@ -65,13 +65,13 @@
   }
 }
 
-.vanta-background canvas {
+.bird-background canvas {
   pointer-events: none !important;
-  opacity: 0.28;
-  filter: saturate(0.7);
+  opacity: 0.72;
+  filter: saturate(1.05);
 }
 
-.vanta-background {
+.bird-background {
   background-color: var(--primary);
 }
 
