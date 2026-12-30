@@ -20,6 +20,10 @@ const projects = [
         category: "web",
         name: "Hotel Management System",
         tagline: "Cloud-based multi-property booking system",
+        photo: {
+            src: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=85",
+            alt: "A bright hotel bedroom with white linens and bedside lamps",
+        },
         description:
             "A hotel operations platform for guest management, real-time room booking, housekeeping, billing, and multiple properties.",
         keyFeatures: [
@@ -37,6 +41,10 @@ const projects = [
         category: "mobile",
         name: "StudyMate",
         tagline: "A focused companion for everyday learning",
+        photo: {
+            src: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&q=85",
+            alt: "A person sketching and writing at a desk",
+        },
         description:
             "A Flutter app for students with MCQ quizzes, subject notes, an OCR question solver, and progress tracking.",
         keyFeatures: [
@@ -54,6 +62,10 @@ const projects = [
         category: "web",
         name: "CampusPay",
         tagline: "Cashless payments for campus communities",
+        photo: {
+            src: "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=1600&q=85",
+            alt: "A smartphone displaying a QR code for mobile payment",
+        },
         description:
             "A digital payment system for campuses, connecting students, vendors, and administrators through QR-based transactions.",
         keyFeatures: [
@@ -71,6 +83,10 @@ const projects = [
         category: "mobile",
         name: "Smart Calculator",
         tagline: "Everyday calculations, all in one place",
+        photo: {
+            src: "https://images.unsplash.com/photo-1709880945165-d2208c6ad2ec?auto=format&fit=crop&w=1600&q=85",
+            alt: "A calculator beside a laptop on a desk",
+        },
         description:
             "A Flutter calculator for currency exchange, unit conversions, date calculations, and live gold and silver rates on Android and Windows.",
         keyFeatures: [
@@ -100,7 +116,7 @@ const ProjectCard = ({ project, index, onSelect }) => (
             aria-label={`View ${project.name} details`}
             className="w-full cursor-pointer text-left"
         >
-            <ProjectArtwork project={project} index={index} />
+            <ProjectArtwork project={project} />
         </button>
         <div className="flex flex-1 flex-col p-5 sm:p-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">

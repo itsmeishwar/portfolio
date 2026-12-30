@@ -28,7 +28,7 @@ const Background = () => {
                     minWidth: 200,
                     scale: 1,
                     scaleMobile: 1,
-                    backgroundColor: 0xfbfaf7,
+                    backgroundColor: 0xffffff,
                     color1: 0x2e765e,
                     color2: 0xc27a5c,
                     colorMode: "lerpGradient",

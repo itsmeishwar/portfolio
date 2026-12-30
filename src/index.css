@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-/* Quiet editorial neutrals; reserve saturated colors for real product marks. */
+/* Clean white canvas; reserve saturated colors for real product marks. */
 :root {
-  --primary: #fbfaf7;
+  --primary: #ffffff;
   --secondary: #59645d;
   --tertiary: #ffffff;
   --black-100: #e7e5df;
@@ -67,7 +67,7 @@
 
 .vanta-background canvas {
   pointer-events: none !important;
-  opacity: 0.72;
+  opacity: 0.28;
   filter: saturate(0.7);
 }
 
@@ -108,7 +108,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
