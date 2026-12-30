@@ -2,11 +2,11 @@
 
 /* Quiet editorial neutrals; reserve saturated colors for real product marks. */
 :root {
-  --primary: #f4f1e9;
+  --primary: #fbfaf7;
   --secondary: #59645d;
-  --tertiary: #fffdf8;
-  --black-100: #dcd8ce;
-  --black-200: #e8e4da;
+  --tertiary: #ffffff;
+  --black-100: #e7e5df;
+  --black-200: #f1efe9;
   --white-100: #202a24;
   --accent: #2d6551;
   --accent-blue: #3d7180;
@@ -31,6 +31,16 @@
 
 
 @layer base {
+  a[href],
+  button:not(:disabled) {
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: "DM Sans", sans-serif;

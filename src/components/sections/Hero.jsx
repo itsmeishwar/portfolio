@@ -75,7 +75,6 @@ const Hero = () => {
                         variants={item}
                         className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)] sm:text-sm"
                     >
-                        <span className="inline-block h-px w-8 bg-[var(--accent)]" />
                         Kathmandu, Nepal
                     </motion.p>
 

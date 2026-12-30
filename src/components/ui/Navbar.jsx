@@ -30,7 +30,6 @@ const Navbar = () => {
             }
 
             const sections = navLinks
-                .filter((link) => link.id !== "blog")
                 .map((link) => document.getElementById(link.id))
                 .filter(Boolean);
             const currentSection = sections
@@ -63,6 +62,23 @@ const Navbar = () => {
         const className = `relative py-2 text-sm font-semibold transition-colors ${
             isCurrent ? "text-[var(--accent)]" : "text-secondary hover:text-white-100"
         }`;
+
+        if (nav.id === "blog" && location.pathname === "/") {
+            return (
+                <a
+                    href="#blog"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        goToSection("blog");
+                    }}
+                    className={className}
+                    aria-current={isCurrent ? "location" : undefined}
+                >
+                    {nav.title}
+                    {isCurrent && <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent)]" />}
+                </a>
+            );
+        }
 
         if (nav.id === "blog") {
             return (
@@ -108,10 +124,8 @@ const Navbar = () => {
     return (
         <nav
             aria-label="Main navigation"
-            className={`${styles.paddingX} fixed top-0 z-40 w-full border-b transition-colors duration-300 ${
-                scrolled
-                    ? "border-[var(--black-100)] bg-primary/95 shadow-sm backdrop-blur-xl"
-                    : "border-transparent bg-primary/75 backdrop-blur-md"
+            className={`${styles.paddingX} fixed top-0 z-40 w-full border-b border-[var(--black-100)] bg-primary/95 backdrop-blur-xl transition-shadow duration-300 ${
+                scrolled ? "shadow-sm" : ""
             }`}
         >
             <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-5">
