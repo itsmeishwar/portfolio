@@ -27,7 +27,7 @@ const BlogPostPage = () => {
         <div className="relative z-0 min-h-screen">
             <Background />
             <Navbar />
-            <main className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-32 sm:px-16 sm:pt-36">
+            <main id="top" className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-32 sm:px-16 sm:pt-36">
                 <Link
                     to="/blog"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-secondary transition-colors hover:text-[var(--accent)]"

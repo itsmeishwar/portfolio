@@ -17,7 +17,7 @@ const BlogPage = () => {
         <div className="relative z-0 min-h-screen">
             <Background />
             <Navbar />
-            <main className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-32 sm:px-16 sm:pt-36">
+            <main id="top" className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-32 sm:px-16 sm:pt-36">
                 <SectionHeading
                     eyebrow="Blog"
                     title="Writing on design and development."

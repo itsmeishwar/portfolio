@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -111,6 +111,20 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
     const visibleCertificates = certificates.filter((cert) =>
         filter === "all" ? true : filter === "program" ? cert.program : !cert.program
     );
+
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") onClose();
+        };
+        const previousOverflow = document.body.style.overflow;
+
+        document.addEventListener("keydown", handleKeyDown);
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [onClose]);
 
     return createPortal(
         <motion.div
