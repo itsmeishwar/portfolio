@@ -20,7 +20,7 @@ const BlogSection = () => {
                     {displayedPosts.map((post) => (
                         <div
                             key={post.id}
-                            className="bg-tertiary rounded-xl p-6 border border-black-100 hover:border-white-100 transition-colors flex flex-col h-full group"
+                            className="bg-tertiary/75 backdrop-blur-sm rounded-xl p-6 border border-black-100 hover:border-white-100 transition-all duration-300 hover:-translate-y-1 flex flex-col h-full group"
                         >
                             <span className="text-secondary text-sm">{post.category}</span>
 

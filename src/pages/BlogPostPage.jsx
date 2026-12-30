@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { styles } from '../styles';
 import { blogPosts } from '../data/blogData';
 import { FaArrowLeft } from 'react-icons/fa';
+import Background from '../components/ui/Background';
 
 const BlogPostPage = () => {
     const { id } = useParams();
@@ -18,7 +19,8 @@ const BlogPostPage = () => {
     }
 
     return (
-        <div className='bg-primary min-h-screen relative z-0 pb-20'>
+        <div className='min-h-screen relative z-0 pb-20'>
+            <Background />
             <div className={`${styles.padding} max-w-4xl mx-auto relative z-10`}>
                 <Link to="/blog" className="inline-flex items-center gap-2 text-secondary hover:text-white-100 mb-8 transition-colors">
                     <FaArrowLeft /> Back to blog
@@ -40,7 +42,7 @@ const BlogPostPage = () => {
                     </h1>
 
                     <div
-                        className="text-secondary text-lg leading-relaxed space-y-6"
+                        className="rounded-xl border border-black-100 bg-primary/70 backdrop-blur-md p-6 sm:p-8 text-secondary text-[17px] leading-relaxed space-y-6 [&_h3]:text-white-100 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:mt-8 [&_h3]:mb-2 [&_p]:leading-relaxed"
                         dangerouslySetInnerHTML={{ __html: post.content }}
                     />
                 </motion.article>
@@ -53,7 +55,7 @@ const BlogPostPage = () => {
                             .slice(0, 2)
                             .map(relatedPost => (
                                 <Link key={relatedPost.id} to={`/blog/${relatedPost.id}`} className="block group">
-                                    <div className="bg-tertiary rounded-xl p-5 border border-black-100 hover:border-white-100 transition-colors">
+                                    <div className="bg-tertiary/80 backdrop-blur-sm rounded-xl p-5 border border-black-100 hover:border-white-100 transition-colors">
                                         <h4 className="text-white-100 font-bold mb-2">{relatedPost.title}</h4>
                                         <p className="text-secondary text-sm line-clamp-2">{relatedPost.excerpt}</p>
                                     </div>

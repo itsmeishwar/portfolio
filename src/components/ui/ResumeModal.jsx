@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaTimes, FaPrint, FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+import { FaTimes, FaPrint, FaEnvelope, FaPhone, FaMapMarkerAlt, FaDownload } from "react-icons/fa";
 
 const ResumeModal = ({ isOpen, onClose }) => {
     if (!isOpen) return null;
@@ -21,6 +21,14 @@ const ResumeModal = ({ isOpen, onClose }) => {
                             CV — Ishwar Awasthi
                         </h2>
                         <div className="flex items-center gap-3">
+                            <a
+                                href="/resource/Ishwar_Awasthi_CV.pdf"
+                                download="Ishwar_Awasthi_CV.pdf"
+                                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white-100 text-primary text-xs font-semibold transition-opacity hover:opacity-80"
+                            >
+                                <FaDownload size={12} />
+                                <span className="hidden sm:inline">Download PDF</span>
+                            </a>
                             <button
                                 onClick={() => window.print()}
                                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-black-100 hover:border-white-100 text-xs font-semibold transition-colors cursor-pointer"
@@ -31,7 +39,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
                             </button>
                             <a
                                 href="mailto:ishwarawasthi3@gmail.com?subject=Job%20Opportunity%20/%20Project%20Inquiry"
-                                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white-100 text-primary text-xs font-semibold transition-opacity hover:opacity-80"
+                                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-black-100 hover:border-white-100 text-xs font-semibold transition-colors"
                             >
                                 <FaEnvelope size={12} />
                                 <span className="hidden sm:inline">Email</span>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { styles } from '../styles';
 import { blogPosts } from '../data/blogData';
 import { FaArrowLeft } from 'react-icons/fa';
+import Background from '../components/ui/Background';
 
 const BlogPage = () => {
     useEffect(() => {
@@ -11,8 +12,9 @@ const BlogPage = () => {
     }, []);
 
     return (
-        <div className='bg-primary min-h-screen relative z-0'>
-            <div className={`${styles.padding} max-w-7xl mx-auto relative z-0`}>
+        <div className='min-h-screen relative z-0'>
+            <Background />
+            <div className={`${styles.padding} max-w-7xl mx-auto relative z-10`}>
                 <Link to="/" className="inline-flex items-center gap-2 text-secondary hover:text-white-100 mb-8 transition-colors">
                     <FaArrowLeft /> Back to home
                 </Link>
@@ -33,8 +35,9 @@ const BlogPage = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4, delay: index * 0.08 }}
+                            whileHover={{ y: -4 }}
                             key={post.id}
-                            className="bg-tertiary rounded-xl p-6 border border-black-100 hover:border-white-100 transition-colors flex flex-col h-full group"
+                            className="bg-tertiary/80 backdrop-blur-sm rounded-xl p-6 border border-black-100 hover:border-white-100 transition-colors flex flex-col h-full group"
                         >
                             <span className="text-secondary text-sm">{post.category}</span>
 

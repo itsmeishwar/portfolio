@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Certificates and downloadable resources (keep out of GitHub)
+/certificates/
+/public/certificates/
+/public/resource/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

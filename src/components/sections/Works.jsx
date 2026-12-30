@@ -102,7 +102,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
             transition={{ duration: 0.3, delay: index * 0.08 }}
             className="w-full flex"
         >
-            <div className="bg-tertiary p-5 rounded-xl border border-black-100 hover:border-white-100 transition-colors flex flex-col h-full w-full">
+            <div className="bg-tertiary/75 backdrop-blur-sm p-5 rounded-xl border border-black-100 hover:border-white-100 transition-all duration-300 hover:-translate-y-1 flex flex-col h-full w-full">
                 <div
                     onClick={() => onSelect(project)}
                     className="relative w-full h-[160px] flex-shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black-100 flex flex-col items-center justify-center gap-3"
@@ -265,11 +265,10 @@ const Works = () => {
                     <button
                         key={cat.id}
                         onClick={() => setActiveTab(cat.id)}
-                        className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-                            activeTab === cat.id
+                        className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${activeTab === cat.id
                                 ? "bg-white-100 text-primary"
                                 : "border border-black-100 text-secondary hover:text-white-100"
-                        }`}
+                            }`}
                     >
                         {cat.label}
                     </button>

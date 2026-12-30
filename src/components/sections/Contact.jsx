@@ -74,7 +74,7 @@ const Contact = () => {
             {/* Left Column: Form */}
             <motion.div
                 variants={slideIn("left", "tween", 0.2, 1)}
-                className="flex-1 bg-tertiary p-8 sm:p-10 rounded-xl border border-black-100"
+                className="flex-1 bg-tertiary/75 backdrop-blur-sm p-8 sm:p-10 rounded-xl border border-black-100"
             >
                 <p className={styles.sectionSubText}>Contact</p>
                 <h3 className={styles.sectionHeadText}>Get in touch</h3>
@@ -138,7 +138,7 @@ const Contact = () => {
             {/* Right Column: Details */}
             <motion.div
                 variants={slideIn("right", "tween", 0.2, 1)}
-                className="flex-1 bg-tertiary p-8 sm:p-10 rounded-xl border border-black-100 flex flex-col justify-between"
+                className="flex-1 bg-tertiary/75 backdrop-blur-sm p-8 sm:p-10 rounded-xl border border-black-100 flex flex-col justify-between"
             >
                 <div>
                     <h3 className="text-white-100 text-2xl font-bold">Details</h3>

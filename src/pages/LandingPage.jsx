@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from '../components/ui/Navbar';
+import Background from '../components/ui/Background';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
 import Skills from '../components/sections/Skills';
@@ -16,23 +17,29 @@ const LandingPage = () => {
     const [isResumeOpen, setIsResumeOpen] = useState(false);
 
     return (
-        <div className="relative z-0 bg-primary min-h-screen">
+        <div className="relative z-0 min-h-screen">
+            <Background />
             <ScrollProgress />
 
-            <div className="bg-primary">
-                <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+            <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+
+            <div className="relative z-10">
                 <Hero />
             </div>
 
-            <About />
-            <Skills />
-            <Experience />
-            <Works />
-            <Certificates />
-            <BlogSection />
-            <Contact />
+            <div className="relative z-10">
+                <About />
+                <Skills />
+                <Experience />
+                <Works />
+                <Certificates />
+                <BlogSection />
+                <Contact />
+            </div>
 
-            <Footer />
+            <div className="relative z-10">
+                <Footer />
+            </div>
 
             <ResumeModal
                 isOpen={isResumeOpen}

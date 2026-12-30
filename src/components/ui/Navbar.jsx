@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { styles } from "../../styles";
-import { FaBars, FaTimes, FaSun, FaMoon, FaFileAlt } from "react-icons/fa";
+import { FaBars, FaTimes, FaFileAlt } from "react-icons/fa";
 
 const navLinks = [
     { id: "about", title: "About" },
@@ -17,7 +17,6 @@ const Navbar = ({ onOpenResume }) => {
     const [active, setActive] = useState("");
     const [toggle, setToggle] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
     const location = useLocation();
 
     useEffect(() => {
@@ -49,19 +48,6 @@ const Navbar = ({ onOpenResume }) => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, [location.pathname]);
 
-    useEffect(() => {
-        if (theme === "dark") {
-            document.documentElement.classList.add("dark");
-        } else {
-            document.documentElement.classList.remove("dark");
-        }
-        localStorage.setItem("theme", theme);
-    }, [theme]);
-
-    const toggleTheme = () => {
-        setTheme(theme === "dark" ? "light" : "dark");
-    };
-
     const handleHireMe = () => {
         setActive("Contact");
         document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
@@ -69,8 +55,8 @@ const Navbar = ({ onOpenResume }) => {
 
     return (
         <nav
-            className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-30 transition-all duration-300 ${scrolled
-                    ? "bg-primary/90 backdrop-blur-md border-b border-black-100"
+            className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-40 transition-all duration-300 ${scrolled
+                    ? "bg-primary/90 backdrop-blur-xl border-b border-black-100 shadow-[0_1px_0_0_rgba(0,0,0,0.04)]"
                     : "bg-transparent"
                 }`}
         >
@@ -126,14 +112,6 @@ const Navbar = ({ onOpenResume }) => {
 
                     <div className="flex gap-2.5 items-center pl-2 border-l border-black-100">
                         <button
-                            onClick={toggleTheme}
-                            className="p-2 rounded-lg hover:bg-tertiary text-secondary hover:text-white-100 transition-colors text-base cursor-pointer"
-                            aria-label="Toggle Theme"
-                        >
-                            {theme === "dark" ? <FaSun /> : <FaMoon />}
-                        </button>
-
-                        <button
                             onClick={onOpenResume}
                             className="flex items-center gap-1.5 border border-black-100 hover:border-white-100 text-white-100 px-3.5 py-1.5 rounded-lg font-semibold transition-colors text-[13px] cursor-pointer"
                         >
@@ -152,14 +130,6 @@ const Navbar = ({ onOpenResume }) => {
 
                 {/* Mobile Navigation */}
                 <div className="lg:hidden flex items-center gap-2">
-                    <button
-                        onClick={toggleTheme}
-                        className="p-2 text-secondary hover:text-white-100 text-lg cursor-pointer"
-                        aria-label="Toggle theme"
-                    >
-                        {theme === "dark" ? <FaSun /> : <FaMoon />}
-                    </button>
-
                     <div
                         className="text-white-100 text-xl cursor-pointer p-1"
                         onClick={() => setToggle(!toggle)}
@@ -171,7 +141,7 @@ const Navbar = ({ onOpenResume }) => {
                     {/* Mobile Drawer Menu */}
                     <div
                         className={`${!toggle ? "hidden" : "flex"
-                            } p-6 bg-primary absolute top-16 right-0 mx-4 my-2 min-w-[220px] z-40 rounded-xl border border-black-100 flex-col gap-4`}
+                            } p-6 bg-primary absolute top-16 right-0 mx-4 my-2 min-w-[220px] z-50 rounded-xl border border-black-100 flex-col gap-4`}
                     >
                         <ul className="list-none flex flex-col gap-3">
                             {navLinks.map((nav) => (
