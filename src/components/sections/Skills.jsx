@@ -1,8 +1,8 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { styles } from "../../styles";
+
 import { SectionWrapper } from "../../hoc";
-import { fadeIn, textVariant } from "../../utils/motion";
+import { brandIcons } from "../../data/brandIcons";
+import SectionHeading from "../ui/SectionHeading";
 
 const groups = [
     {
@@ -27,42 +27,58 @@ const groups = [
     },
 ];
 
-const Skills = () => {
-    return (
-        <>
-            <motion.div variants={textVariant()}>
-                <p className={styles.sectionSubText}>Skills</p>
-                <h2 className={styles.sectionHeadText}>Tech stack</h2>
-            </motion.div>
+const SkillItem = ({ skill }) => {
+    const BrandIcon = brandIcons[skill]?.Icon;
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {groups.map((group, index) => (
-                    <motion.div
-                        key={group.label}
-                        variants={fadeIn("up", "spring", index * 0.1, 0.6)}
-                        className="border border-black-100 rounded-xl p-6 bg-tertiary/90 hover:border-[var(--accent-blue)] transition-colors"
-                    >
-                        <div className="flex items-center gap-2 mb-4">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-coral)]" />
-                            <h3 className="text-white-100 text-sm font-bold uppercase tracking-wider">
-                                {group.label}
-                            </h3>
-                        </div>
-                        <ul className="flex flex-wrap gap-2">
-                            {group.items.map((skill) => (
-                                <li
-                                    key={skill}
-                                    className="text-secondary text-xs sm:text-[13px] px-2.5 py-1 rounded-md border border-black-100 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-                                >
-                                    {skill}
-                                </li>
-                            ))}
-                        </ul>
-                    </motion.div>
-                ))}
-            </div>
-        </>
+    return (
+        <li className="inline-flex items-center gap-2 rounded-full border border-[var(--black-100)] bg-primary/80 px-3 py-2 text-sm text-secondary transition-colors hover:border-[var(--accent)] hover:text-white-100">
+            {BrandIcon && (
+                <BrandIcon
+                    aria-hidden="true"
+                    size={16}
+                    style={{ color: brandIcons[skill].color }}
+                />
+            )}
+            {skill}
+        </li>
     );
 };
+
+const Skills = () => (
+    <>
+        <SectionHeading
+            eyebrow="Tools & skills"
+            title="A practical toolkit for design and development."
+            description="The tools I use to move from early product ideas to polished, working interfaces."
+        />
+
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {groups.map((group, index) => (
+                <motion.article
+                    key={group.label}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: index * 0.06 }}
+                    className={`rounded-2xl border border-[var(--black-100)] bg-tertiary/80 p-6 sm:p-7 ${
+                        index === 0 ? "md:col-span-2" : ""
+                    }`}
+                >
+                    <div className="flex items-center justify-between gap-4">
+                        <h3 className="text-lg font-bold text-white-100">{group.label}</h3>
+                        <span className="font-display text-lg text-[var(--accent-coral)]">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+                    </div>
+                    <ul className="mt-5 flex flex-wrap gap-2.5">
+                        {group.items.map((skill) => (
+                            <SkillItem key={skill} skill={skill} />
+                        ))}
+                    </ul>
+                </motion.article>
+            ))}
+        </div>
+    </>
+);
 
 export default SectionWrapper(Skills, "skills");

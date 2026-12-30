@@ -13,7 +13,7 @@ const navLinks = [
     { id: "contact", title: "Contact" },
 ];
 
-const Navbar = ({ onOpenResume }) => {
+const Navbar = () => {
     const [active, setActive] = useState("");
     const [toggle, setToggle] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -56,7 +56,7 @@ const Navbar = ({ onOpenResume }) => {
     return (
         <nav
             className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-40 transition-all duration-300 ${scrolled
-                    ? "bg-primary/95 backdrop-blur-xl border-b border-black-100 shadow-[0_1px_0_0_rgba(15,139,120,0.12)]"
+                    ? "bg-primary/95 backdrop-blur-xl border-b border-black-100 shadow-sm"
                     : "bg-transparent"
                 }`}
         >
@@ -108,13 +108,14 @@ const Navbar = ({ onOpenResume }) => {
                     </ul>
 
                     <div className="flex gap-2.5 items-center pl-2 border-l border-black-100">
-                        <button
-                            onClick={onOpenResume}
-                            className="flex items-center gap-1.5 border border-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white text-[var(--accent-blue)] px-3.5 py-1.5 rounded-lg font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] text-[13px] cursor-pointer"
+                        <a
+                            href="/resource/Ishwar_Awasthi_CV.pdf"
+                            download="Download CV.pdf"
+                            className="flex items-center gap-1.5 whitespace-nowrap border border-[var(--accent-blue)] hover:bg-[var(--accent-blue)] hover:text-white text-[var(--accent-blue)] px-3.5 py-1.5 rounded-lg font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] text-[13px]"
                         >
                             <FaFileAlt size={12} />
-                            <span>CV</span>
-                        </button>
+                            <span>Download CV</span>
+                        </a>
 
                         <button
                             onClick={handleHireMe}
@@ -169,16 +170,15 @@ const Navbar = ({ onOpenResume }) => {
 
                         <div className="w-full h-[1px] bg-black-100 my-1"></div>
 
-                        <button
-                            onClick={() => {
-                                setToggle(false);
-                                if (onOpenResume) onOpenResume();
-                            }}
+                        <a
+                            href="/resource/Ishwar_Awasthi_CV.pdf"
+                            download="Download CV.pdf"
+                            onClick={() => setToggle(false)}
                             className="w-full py-2 px-3 text-center rounded-lg border border-black-100 text-white-100 text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.98]"
                         >
                             <FaFileAlt size={12} />
-                            <span>CV</span>
-                        </button>
+                            <span>Download CV</span>
+                        </a>
 
                         <button
                             onClick={() => {

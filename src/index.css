@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
-/* Navy canvas with a pink-first accent palette. */
+/* Quiet editorial neutrals; reserve saturated colors for real product marks. */
 :root {
-  --primary: #07192c;
-  --secondary: #b8c5d6;
-  --tertiary: #10263e;
-  --black-100: #28405b;
-  --black-200: #192f48;
-  --white-100: #f4f7fb;
-  --accent: #ff4fa3;
-  --accent-blue: #ff8dc4;
-  --accent-coral: #ff709b;
-  --accent-gold: #ffc857;
+  --primary: #f4f1e9;
+  --secondary: #59645d;
+  --tertiary: #fffdf8;
+  --black-100: #dcd8ce;
+  --black-200: #e8e4da;
+  --white-100: #202a24;
+  --accent: #2d6551;
+  --accent-blue: #3d7180;
+  --accent-coral: #b96548;
+  --accent-gold: #a87928;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme {
@@ -24,6 +24,7 @@
   --color-black-200: var(--black-200);
   --color-white-100: var(--white-100);
 
+  --font-display: "DM Serif Display", Georgia, serif;
   --breakpoint-xs: 450px;
 }
 
@@ -32,12 +33,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: "Poppins", sans-serif;
+    font-family: "DM Sans", sans-serif;
+    scroll-padding-top: 6rem;
   }
 
   body {
     background-color: var(--primary);
     color: var(--white-100);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
@@ -53,57 +57,51 @@
 
 .vanta-background canvas {
   pointer-events: none !important;
+  opacity: 0.72;
+  filter: saturate(0.7);
+}
+
+.vanta-background {
+  background-color: var(--primary);
+}
+
+.section-kicker {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  color: var(--white-100);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.section-description {
+  max-width: 46rem;
+  color: var(--secondary);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.section-kicker {
+  line-height: 1.4;
 }
 
 .hash-span {
-  margin-top: -100px;
-  padding-bottom: 100px;
+  margin-top: -6rem;
+  padding-bottom: 6rem;
   display: block;
 }
 
-@media print {
-  body {
-    background: #fff !important;
-    color: #111 !important;
-  }
-
-  body * {
-    visibility: hidden !important;
-  }
-
-  .resume-print-content,
-  .resume-print-content * {
-    visibility: visible !important;
-  }
-
-  .resume-print-root {
-    display: block !important;
-    position: static !important;
-    overflow: visible !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-
-  .resume-print-content {
-    position: absolute !important;
-    inset: 0 auto auto 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    overflow: visible !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: #fff !important;
-    color: #111 !important;
-  }
-
-  .resume-print-content > div:last-child {
-    max-height: none !important;
-    overflow: visible !important;
-  }
-
-  .resume-print-hide {
-    display: none !important;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import Navbar from '../components/ui/Navbar';
 import Background from '../components/ui/Background';
 import Hero from '../components/sections/Hero';
@@ -11,17 +10,14 @@ import BlogSection from '../components/sections/BlogSection';
 import Contact from '../components/sections/Contact';
 import Footer from '../components/ui/Footer';
 import ScrollProgress from '../components/ui/ScrollProgress';
-import ResumeModal from '../components/ui/ResumeModal';
 
 const LandingPage = () => {
-    const [isResumeOpen, setIsResumeOpen] = useState(false);
-
     return (
         <div className="relative z-0 min-h-screen">
             <Background />
             <ScrollProgress />
 
-            <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+            <Navbar />
 
             <div className="relative z-10">
                 <Hero />
@@ -41,10 +37,6 @@ const LandingPage = () => {
                 <Footer />
             </div>
 
-            <ResumeModal
-                isOpen={isResumeOpen}
-                onClose={() => setIsResumeOpen(false)}
-            />
         </div>
     );
 };

@@ -25,8 +25,8 @@ const BlogPage = () => {
                     transition={{ duration: 0.5 }}
                     className="mb-12"
                 >
-                    <p className={styles.sectionSubText}>Writing</p>
-                    <h2 className={styles.sectionHeadText}>Blog</h2>
+                    <p className={styles.sectionSubText}>Notes &amp; practice</p>
+                    <h2 className="section-title mt-3">Writing about design and code.</h2>
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -37,7 +37,7 @@ const BlogPage = () => {
                             transition={{ duration: 0.4, delay: index * 0.08 }}
                             whileHover={{ y: -4 }}
                             key={post.id}
-                            className="bg-tertiary/90 rounded-xl p-6 border border-black-100 hover:border-[var(--accent-blue)] transition-colors flex flex-col h-full group"
+                            className="border-t border-[var(--black-100)] py-6 hover:border-[var(--accent)] transition-colors flex flex-col h-full group"
                         >
                             <span className="text-secondary text-sm">{post.category}</span>
 

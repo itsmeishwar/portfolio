@@ -23,3 +23,5 @@ npm run build
 
 The site is written in JavaScript and JSX; it has no Python source files or Python runtime dependency. Static documents and images are served from `public/`.
 
+`public/` is the source location for static assets. Vite copies those files into `dist/` during `npm run build`; `dist/` is generated deployment output and is already ignored by Git. Keep and edit assets in `public/`, not in `dist/`.
+

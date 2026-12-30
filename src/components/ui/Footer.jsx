@@ -5,11 +5,11 @@ const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="w-full bg-primary py-10 border-t border-black-100">
+        <footer className="w-full border-t border-black-100 bg-tertiary/80 py-10">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
                     <div>
-                        <h3 className="text-white-100 text-lg font-bold">Ishwar Awasthi</h3>
+                        <h3 className="font-display text-2xl text-white-100">Ishwar Awasthi</h3>
                         <p className="text-secondary text-sm mt-1">
                             UI/UX Designer &amp; Front-End Developer · Kathmandu, Nepal
                         </p>

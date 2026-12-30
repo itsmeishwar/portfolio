@@ -28,13 +28,13 @@ const Background = () => {
                     minWidth: 200,
                     scale: 1,
                     scaleMobile: 1,
-                    backgroundColor: 0x07192c,
-                    color1: 0xff4fa3,
-                    color2: 0xffc857,
+                    backgroundColor: 0xf5f2eb,
+                    color1: 0x2e765e,
+                    color2: 0xc27a5c,
                     colorMode: "lerpGradient",
-                    birdSize: 1.2,
-                    speedLimit: 4,
-                    quantity: 3,
+                    birdSize: 1.05,
+                    speedLimit: 1.7,
+                    quantity: 3.5,
                 });
             })
             .catch((error) => {

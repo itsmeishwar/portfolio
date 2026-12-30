@@ -1,12 +1,13 @@
 import React from 'react';
-import { FaLinkedin, FaGithub, FaTwitter, FaEnvelope } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+import { SiX } from 'react-icons/si';
 
 const SocialLinks = ({ className = "" }) => {
     const socialLinks = [
-        { name: 'LinkedIn', icon: FaLinkedin, url: 'https://www.linkedin.com/in/ishwar-awasthi-073606264/' },
-        { name: 'GitHub', icon: FaGithub, url: 'https://github.com/itsmeishwar' },
-        { name: 'Twitter', icon: FaTwitter, url: 'https://x.com/ishwar_awa26209' },
-        { name: 'Email', icon: FaEnvelope, url: 'mailto:ishwarawasthi3@gmail.com' },
+        { name: 'LinkedIn', icon: FaLinkedin, color: '#0A66C2', url: 'https://www.linkedin.com/in/ishwar-awasthi-073606264/' },
+        { name: 'GitHub', icon: FaGithub, color: '#24292F', url: 'https://github.com/itsmeishwar' },
+        { name: 'X', icon: SiX, color: '#111111', url: 'https://x.com/ishwar_awa26209' },
+        { name: 'Email', icon: FaEnvelope, color: '#2E6652', url: 'mailto:ishwarawasthi3@gmail.com' },
     ];
 
     return (
@@ -20,7 +21,8 @@ const SocialLinks = ({ className = "" }) => {
                         href={social.url}
                         target={isMailto ? undefined : "_blank"}
                         rel={isMailto ? undefined : "noopener noreferrer"}
-                        className="w-11 h-11 rounded-full border border-black-100 flex items-center justify-center text-secondary hover:text-white-100 hover:border-white-100 transition-colors"
+                        style={{ color: social.color, "--social-color": social.color }}
+                        className="group flex h-10 w-10 items-center justify-center rounded-full border border-black-100 bg-tertiary transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--social-color)] hover:bg-white"
                         aria-label={social.name}
                     >
                         <Icon className="w-4 h-4" />

@@ -4,7 +4,7 @@ export const experiences = [
         title: "User Interface Designer",
         company: "Dry ice Solutions Pvt. Ltd.",
         location: "Lalitpur",
-        date: "Aug 2026 – Present",
+        date: "Aug 2026 to present",
         points: [
             "Design user interfaces for the company’s digital products.",
         ],
@@ -14,7 +14,7 @@ export const experiences = [
         title: "UI/UX Designer",
         company: "Samasta Groups Pvt. Ltd.",
         location: "Kathmandu",
-        date: "May 2026 – Aug 2026",
+        date: "May 2026 to Aug 2026",
         points: [
             "Designed and maintained UI/UX workflows, wireframes and high-fidelity Figma prototypes for company products.",
             "Collaborated with cross-functional teams to deliver responsive, user-friendly front-end interfaces.",
@@ -26,7 +26,7 @@ export const experiences = [
         title: "UI/UX Designer",
         company: "Front base",
         location: "Kathmandu",
-        date: "Dec 2025 – Mar 2026",
+        date: "Dec 2025 to Mar 2026",
         points: [
             "Designed user-centered interfaces and interactive prototypes for web and mobile applications in Figma.",
             "Worked with developers to translate wireframes into responsive interfaces using HTML, CSS and JavaScript.",

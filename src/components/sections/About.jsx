@@ -1,58 +1,53 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { FaCode, FaReact, FaPaintBrush, FaCube } from "react-icons/fa";
 
-import { styles } from "../../styles";
-import { fadeIn, textVariant } from "../../utils/motion";
+import SectionHeading from "../ui/SectionHeading";
 import { SectionWrapper } from "../../hoc";
 
-const services = [
-    { title: "UI/UX Design", icon: FaPaintBrush },
-    { title: "Frontend Development", icon: FaCode },
-    { title: "Mobile Apps", icon: FaCube },
-    { title: "React & Next.js", icon: FaReact },
+const approach = [
+    {
+        number: "01",
+        title: "Understand the flow",
+        description: "Start with what people need to do and where they need help.",
+    },
+    {
+        number: "02",
+        title: "Design with intent",
+        description: "Use clear hierarchy and considered details to make each screen easier to use.",
+    },
+    {
+        number: "03",
+        title: "Build and refine",
+        description: "Bring the design into a responsive interface and improve it through review.",
+    },
 ];
 
-const ServiceCard = ({ index, title, icon: Icon }) => (
-    <motion.div
-        variants={fadeIn("up", "spring", index * 0.1, 0.6)}
-        whileHover={{ y: -6 }}
-        transition={{ duration: 0.25 }}
-        className="xs:w-[240px] w-full border border-black-100 rounded-xl p-8 flex flex-col items-center gap-4 bg-tertiary/90 hover:border-[var(--accent)] transition-colors"
-    >
-        <div className="w-16 h-16 rounded-full border border-black-100 flex items-center justify-center transition-transform duration-300 hover:scale-110">
-            <Icon className="w-7 h-7 text-[var(--accent)]" />
+const About = () => (
+    <>
+        <SectionHeading
+            eyebrow="About"
+            title="Thoughtful product design, built for the real world."
+            description="I work across UI/UX design and front-end development, shaping product flows in Figma and bringing responsive interfaces to life with developers."
+        />
+
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {approach.map((item, index) => (
+                <motion.article
+                    key={item.number}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                    className="rounded-2xl border border-[var(--black-100)] bg-tertiary/80 p-6 sm:p-7"
+                >
+                    <span className="font-display text-xl text-[var(--accent-coral)]">
+                        {item.number}
+                    </span>
+                    <h3 className="mt-5 text-lg font-bold text-white-100">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-secondary">{item.description}</p>
+                </motion.article>
+            ))}
         </div>
-        <h3 className="text-white-100 text-[17px] font-bold text-center">
-            {title}
-        </h3>
-    </motion.div>
+    </>
 );
-
-const About = () => {
-    return (
-        <>
-            <motion.div variants={textVariant()}>
-                <p className={styles.sectionSubText}>About</p>
-                <h2 className={styles.sectionHeadText}>Overview</h2>
-            </motion.div>
-
-            <motion.p
-                variants={fadeIn("", "", 0.1, 1)}
-                className="mt-6 text-secondary text-[16px] max-w-3xl leading-[30px]"
-            >
-                UI/UX Designer and Front-End Developer working with Figma, HTML, CSS,
-                JavaScript, React and Flutter. I focus on wireframes, prototypes and
-                responsive interfaces, and I build clean, user-centered products.
-            </motion.p>
-
-            <div className="mt-12 flex flex-wrap gap-6">
-                {services.map((service, index) => (
-                    <ServiceCard key={service.title} index={index} {...service} />
-                ))}
-            </div>
-        </>
-    );
-};
 
 export default SectionWrapper(About, "about");
