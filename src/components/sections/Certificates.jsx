@@ -13,11 +13,6 @@ import { SectionWrapper } from "../../hoc";
 import { certificates, featuredCertificates } from "../../data/certificatesData";
 import SectionHeading from "../ui/SectionHeading";
 
-const getVerifyUrl = (cert) => {
-    const code = cert.verifyUrl?.split("/").pop();
-    return code ? `https://www.coursera.org/verify/${code}` : cert.verifyUrl;
-};
-
 const imageCertificates = [
     {
         title: "Git & GitHub Workshop",
@@ -88,7 +83,7 @@ const FeaturedCard = ({ cert, index }) => (
                     Open PDF
                 </a>
                 <a
-                    href={getVerifyUrl(cert)}
+                    href={cert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Verify ${cert.title}`}
@@ -216,7 +211,7 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
                                         <FaFileAlt size={12} />
                                     </a>
                                     <a
-                                        href={getVerifyUrl(cert)}
+                                        href={cert.verifyUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`Verify ${cert.title}`}
