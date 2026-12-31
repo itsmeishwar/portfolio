@@ -28,13 +28,15 @@ afterAll(() => {
 });
 
 describe("certificate previews", () => {
-    it("shows branded covers instead of PDF viewer controls on the homepage", () => {
+    it("shows the full certificate image on the homepage without PDF controls", () => {
         render(<Certificates />);
 
         featuredCertificates.forEach((certificate) => {
-            expect(screen.queryByTitle(`${certificate.title} certificate PDF`)).not.toBeInTheDocument();
+            expect(
+                screen.getByAltText(`Full certificate: ${certificate.title}`)
+            ).toHaveAttribute("src", certificate.previewImage);
         });
-        expect(screen.getAllByText("Verified")).toHaveLength(featuredCertificates.length);
+        expect(screen.queryByTitle(/certificate PDF/)).not.toBeInTheDocument();
         expect(
             screen.getAllByRole("link", { name: "Open PDF" }).map((link) => link.getAttribute("href"))
         ).toEqual(featuredCertificates.map((certificate) => certificate.file));

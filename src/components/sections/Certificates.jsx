@@ -30,29 +30,14 @@ const imageCertificates = [
     },
 ];
 
-const CertificateCover = ({ cert, index }) => (
-    <div className={`relative flex aspect-[1.65] flex-col justify-between overflow-hidden rounded-xl p-5 ${
-        index % 3 === 1 ? "bg-[#e6ede7]" : index % 3 === 2 ? "bg-[#efe5d7]" : "bg-[#e2e9e9]"
-    }`}>
-        <div className="absolute inset-3 rounded-lg border border-white/70" />
-        <div className="relative flex items-center justify-between gap-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2d6551]">
-                {cert.provider}
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/75 px-2.5 py-1 text-[10px] font-bold text-[#2d6551]">
-                <FaAward aria-hidden="true" size={12} />
-                Verified
-            </span>
-        </div>
-        <div className="relative">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#59645d]">
-                Certificate
-            </span>
-            <h3 className="mt-1 line-clamp-2 font-display text-xl leading-tight text-[#202a24]">
-                {cert.title}
-            </h3>
-            <span className="mt-3 block h-px w-12 bg-[#b96548]" />
-        </div>
+const CertificatePreview = ({ cert }) => (
+    <div className="aspect-[1.29] overflow-hidden rounded-xl border border-[var(--black-100)] bg-white">
+        <img
+            src={cert.previewImage}
+            alt={`Full certificate: ${cert.title}`}
+            loading="lazy"
+            className="h-full w-full object-contain"
+        />
     </div>
 );
 
@@ -64,7 +49,7 @@ const FeaturedCard = ({ cert, index }) => (
         transition={{ duration: 0.45, delay: index * 0.08 }}
         className="flex h-full flex-col rounded-2xl border border-[var(--black-100)] bg-tertiary/90 p-4 sm:p-5"
     >
-        <CertificateCover cert={cert} index={index} />
+        <CertificatePreview cert={cert} />
         <div className="flex flex-1 flex-col px-1 pb-1 pt-5">
             <p className="text-xs font-semibold text-[var(--accent)]">
                 {cert.provider} · {cert.date}

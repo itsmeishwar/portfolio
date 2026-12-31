@@ -8,6 +8,7 @@ export const certificates = [
         courses: 8,
         verifyUrl: "https://coursera.org/verify/professional-cert/R95N3XSRPY0V",
         file: "/certificates/Coursera R95N3XSRPY0V.pdf",
+        previewImage: "/certificates/preview_R95N3XSRPY0V.jpg",
         program: true,
     },
     {
@@ -17,6 +18,7 @@ export const certificates = [
         courses: 13,
         verifyUrl: "https://coursera.org/verify/professional-cert/QQC6GLSHQFNP",
         file: "/certificates/Coursera QQC6GLSHQFNP.pdf",
+        previewImage: "/certificates/preview_QQC6GLSHQFNP.jpg",
         program: true,
     },
     {
@@ -26,6 +28,7 @@ export const certificates = [
         courses: 7,
         verifyUrl: "https://coursera.org/verify/professional-cert/X78TNNVMTSG7",
         file: "/certificates/Coursera X78TNNVMTSG7.pdf",
+        previewImage: "/certificates/preview_X78TNNVMTSG7.jpg",
         program: true,
     },
     {
