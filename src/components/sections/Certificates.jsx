@@ -30,26 +30,14 @@ const imageCertificates = [
     },
 ];
 
-const CertificateCover = ({ cert, index }) => (
-    <div className={`relative flex aspect-[1.65] flex-col justify-between overflow-hidden rounded-xl p-5 ${
-        index % 3 === 1 ? "bg-[#e6ede7]" : index % 3 === 2 ? "bg-[#efe5d7]" : "bg-[#e2e9e9]"
-    }`}>
-        <div className="absolute inset-3 rounded-lg border border-white/70" />
-        <div className="relative flex items-center justify-between gap-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2d6551]">
-                {cert.provider}
-            </span>
-            <FaAward aria-hidden="true" className="shrink-0 text-[#a87928]" size={20} />
-        </div>
-        <div className="relative">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#59645d]">
-                Certificate
-            </span>
-            <h3 className="mt-1 line-clamp-2 font-display text-xl leading-tight text-[#202a24]">
-                {cert.title}
-            </h3>
-            <span className="mt-3 block h-px w-12 bg-[#b96548]" />
-        </div>
+const CertificatePreview = ({ cert }) => (
+    <div className="aspect-[1.29] overflow-hidden rounded-xl bg-white">
+        <iframe
+            src={cert.file}
+            title={`${cert.title} certificate PDF`}
+            loading="lazy"
+            className="h-full w-full border-0"
+        />
     </div>
 );
 
@@ -61,7 +49,7 @@ const FeaturedCard = ({ cert, index }) => (
         transition={{ duration: 0.45, delay: index * 0.08 }}
         className="flex h-full flex-col rounded-2xl border border-[var(--black-100)] bg-tertiary/90 p-4 sm:p-5"
     >
-        <CertificateCover cert={cert} index={index} />
+        <CertificatePreview cert={cert} />
         <div className="flex flex-1 flex-col px-1 pb-1 pt-5">
             <p className="text-xs font-semibold text-[var(--accent)]">
                 {cert.provider} · {cert.date}
@@ -96,7 +84,81 @@ const FeaturedCard = ({ cert, index }) => (
     </motion.article>
 );
 
-const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
+const CertificateDocumentModal = ({ cert, onClose }) => {
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") onClose();
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [onClose]);
+
+    return createPortal(
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-document-title"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#17211c]/80 p-3 backdrop-blur-sm sm:p-6"
+            onClick={onClose}
+        >
+            <section
+                className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[var(--black-100)] bg-tertiary text-white-100 shadow-2xl"
+                onClick={(event) => event.stopPropagation()}
+            >
+                <header className="flex items-center justify-between gap-4 border-b border-[var(--black-100)] px-4 py-3 sm:px-6">
+                    <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[var(--accent)]">
+                            {cert.provider} · {cert.date}
+                        </p>
+                        <h3 id="certificate-document-title" className="mt-1 truncate font-bold">
+                            {cert.title}
+                        </h3>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                        <a
+                            href={cert.verifyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Verify ${cert.title}`}
+                            className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-full border border-[var(--black-100)] text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] sm:w-auto sm:px-3"
+                        >
+                            <FaCheck size={11} />
+                            <span className="hidden sm:inline">Verify</span>
+                        </a>
+                        <a
+                            href={cert.file}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${cert.title} PDF in a new tab`}
+                            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--black-100)] text-[var(--accent)] transition-colors hover:border-[var(--accent)]"
+                        >
+                            <FaFileAlt size={12} />
+                        </a>
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            aria-label="Close certificate preview"
+                            className="rounded-full border border-[var(--black-100)] p-2 text-secondary transition-colors hover:text-white-100"
+                        >
+                            <FaTimes size={14} />
+                        </button>
+                    </div>
+                </header>
+                <iframe
+                    src={cert.file}
+                    title={`${cert.title} certificate PDF`}
+                    className="h-[78vh] min-h-[360px] w-full bg-white"
+                />
+            </section>
+        </div>,
+        document.body
+    );
+};
+
+const AllCertificatesModal = ({ onClose, onPreviewCertificate, onPreviewImage }) => {
     const [filter, setFilter] = useState("all");
     const filters = [
         { id: "all", label: "All" },
@@ -111,13 +173,9 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
         const handleKeyDown = (event) => {
             if (event.key === "Escape") onClose();
         };
-        const previousOverflow = document.body.style.overflow;
-
         document.addEventListener("keydown", handleKeyDown);
-        document.body.style.overflow = "hidden";
         return () => {
             document.removeEventListener("keydown", handleKeyDown);
-            document.body.style.overflow = previousOverflow;
         };
     }, [onClose]);
 
@@ -201,15 +259,14 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
                                     </div>
                                 </div>
                                 <div className="flex shrink-0 gap-2">
-                                    <a
-                                        href={cert.file}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`Open ${cert.title} PDF`}
+                                    <button
+                                        type="button"
+                                        onClick={() => onPreviewCertificate(cert)}
+                                        aria-label={`Preview ${cert.title} PDF`}
                                         className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)] text-white transition-colors hover:bg-[var(--accent-blue)]"
                                     >
                                         <FaFileAlt size={12} />
-                                    </a>
+                                    </button>
                                     <a
                                         href={cert.verifyUrl}
                                         target="_blank"
@@ -266,15 +323,31 @@ const AllCertificatesModal = ({ onClose, onPreviewImage }) => {
 
 const Certificates = () => {
     const [showAll, setShowAll] = useState(false);
+    const [selectedCertificate, setSelectedCertificate] = useState(null);
     const [selectedImage, setSelectedImage] = useState(null);
     const [selectedTitle, setSelectedTitle] = useState("");
     const [selectedOrientation, setSelectedOrientation] = useState("landscape");
+
+    useEffect(() => {
+        if (!showAll && !selectedCertificate && !selectedImage) return undefined;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [showAll, selectedCertificate, selectedImage]);
 
     const previewImage = (image, title, orientation) => {
         setShowAll(false);
         setSelectedImage(image);
         setSelectedTitle(title);
         setSelectedOrientation(orientation);
+    };
+
+    const previewCertificate = (cert) => {
+        setShowAll(false);
+        setSelectedCertificate(cert);
     };
 
     return (
@@ -306,10 +379,18 @@ const Certificates = () => {
                 {showAll && (
                     <AllCertificatesModal
                         onClose={() => setShowAll(false)}
+                        onPreviewCertificate={previewCertificate}
                         onPreviewImage={previewImage}
                     />
                 )}
             </AnimatePresence>
+
+            {selectedCertificate && (
+                <CertificateDocumentModal
+                    cert={selectedCertificate}
+                    onClose={() => setSelectedCertificate(null)}
+                />
+            )}
 
             {selectedImage && createPortal(
                 <div

@@ -27,3 +27,5 @@ The site is written in JavaScript and JSX; it has no Python source files or Pyth
 
 The CV at `public/resource/Ishwar_Awasthi_CV.pdf` is included in Git so the portfolio's download links work after deployment.
 
+Certificate PDFs and images in `public/certificates/` are included in Git so certificate previews and links work after deployment.
+

@@ -13,9 +13,12 @@ dist-ssr
 coverage
 *.local
 
-# Certificates stay out of GitHub; the public CV is deployed with the site.
+# Public portfolio documents are deployed with the site.
 /certificates/
-/public/certificates/
+/public/certificates/*
+!/public/certificates/
+!/public/certificates/*.pdf
+!/public/certificates/*.jpg
 /public/resource/*
 !/public/resource/Ishwar_Awasthi_CV.pdf
 
