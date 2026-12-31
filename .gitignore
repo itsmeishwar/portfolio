@@ -13,10 +13,11 @@ dist-ssr
 coverage
 *.local
 
-# Certificates and downloadable resources (keep out of GitHub)
+# Certificates stay out of GitHub; the public CV is deployed with the site.
 /certificates/
 /public/certificates/
-/public/resource/
+/public/resource/*
+!/public/resource/Ishwar_Awasthi_CV.pdf
 
 # Editor directories and files
 .vscode/*
