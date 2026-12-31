@@ -28,14 +28,16 @@ afterAll(() => {
 });
 
 describe("certificate previews", () => {
-    it("shows original PDF documents for featured certificates", () => {
+    it("shows branded covers instead of PDF viewer controls on the homepage", () => {
         render(<Certificates />);
 
         featuredCertificates.forEach((certificate) => {
-            expect(
-                screen.getByTitle(`${certificate.title} certificate PDF`)
-            ).toHaveAttribute("src", certificate.file);
+            expect(screen.queryByTitle(`${certificate.title} certificate PDF`)).not.toBeInTheDocument();
         });
+        expect(screen.getAllByText("Verified")).toHaveLength(featuredCertificates.length);
+        expect(
+            screen.getAllByRole("link", { name: "Open PDF" }).map((link) => link.getAttribute("href"))
+        ).toEqual(featuredCertificates.map((certificate) => certificate.file));
     });
 
     it("opens the selected certificate PDF in the in-page preview", () => {
